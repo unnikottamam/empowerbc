@@ -1,0 +1,181 @@
+@use 'variables' as *;
+
+// ─── Base ─────────────────────────────────────────────────────────────────────
+// All rules are placed inside @layer base so they integrate correctly with
+// Tailwind's cascade layers.
+
+// ── Global heading colour ─────────────────────────────────────────────────────
+// Unlayered so it wins over @layer base (Tailwind preflight) but Tailwind
+// utility classes like text-dark / text-white still win via @layer utilities.
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--color-success-dark);
+}
+
+// In dark-background contexts, headings flip to a light colour so they remain
+// readable. Target the footer, block sections with dark backgrounds, and any
+// container that carries a dark bg utility class.
+.bg-dark,
+.bg-success-dark,
+#site-footer,
+.section-dark {
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--color-success-light);
+  }
+}
+
+// ─── Base ─────────────────────────────────────────────────────────────────────
+// All rules are placed inside @layer base so they integrate correctly with
+// Tailwind's cascade layers.
+
+@layer base {
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: $font-sans;
+    font-size: 16px;   // mobile base — 1rem = 16px
+    color: var(--color-dark);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    @media (min-width: 1024px) {
+      font-size: 18px; // desktop base — 1rem = 18px
+    }
+  }
+
+  body {
+    font-size: 1rem;   // 16px
+    background-color: #ffffff;
+  }
+
+  // ─── Lucide icon placeholders ───────────────────────────────────────────────
+  // Before JS hydration, <i data-lucide> elements are inline — give them block
+  // dimensions so surrounding layouts don't shift when the SVG is inserted.
+  i[data-lucide] {
+    display: inline-block;
+    width:  1em;
+    height: 1em;
+    vertical-align: middle;
+    flex-shrink: 0;
+  }
+
+  // ─── WordPress core image alignment helpers ─────────────────────────────────
+  .alignleft  { float: left;  margin-right: 1.5rem; margin-bottom: 1rem; }
+  .alignright { float: right; margin-left:  1.5rem; margin-bottom: 1rem; }
+  .aligncenter { display: block; margin-inline: auto; margin-bottom: 1rem; }
+}
+
+// ── Editor typography (Gutenberg block editor + TinyMCE classic editor) ──────
+// These rules MUST be outside @layer so they win over Tailwind's preflight
+// reset (which lives in @layer base and strips list-style, margins, etc.)
+
+// Full-width blocks (align="full") must break out of the editor's content
+// column. Gutenberg wraps each block in .wp-block; adding negative margins
+// equal to the canvas padding stretches it edge-to-edge.
+.editor-styles-wrapper .wp-block[data-align="full"] {
+  max-width: none !important;
+  width: calc(100% + var(--wp--style--root--padding-left, 0px) + var(--wp--style--root--padding-right, 0px)) !important;
+  margin-left: calc(-1 * var(--wp--style--root--padding-left, 0px)) !important;
+  margin-right: calc(-1 * var(--wp--style--root--padding-right, 0px)) !important;
+}
+
+// Gutenberg: .editor-styles-wrapper wraps the editable canvas
+// TinyMCE:   .mce-content-body is the iframe body
+.editor-styles-wrapper,
+.mce-content-body {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--color-dark);
+
+  p {
+    margin-bottom: 1rem;
+  }
+
+  // Lists — both legacy bare tags and Gutenberg's .wp-block-list class
+  ul,
+  ul.wp-block-list {
+    list-style: disc;
+    padding-left: 1.4rem;
+    margin-bottom: 1rem;
+
+    li { margin-bottom: 0.25rem; }
+  }
+
+  ol,
+  ol.wp-block-list {
+    list-style: decimal;
+    padding-left: 1.4rem;
+    margin-bottom: 1rem;
+
+    li { margin-bottom: 0.25rem; }
+  }
+
+  // Nested lists
+  ul ul, ol ul { list-style: circle;      padding-left: 1.25rem; margin-bottom: 0; }
+  ul ol, ol ol { list-style: lower-alpha; padding-left: 1.25rem; margin-bottom: 0; }
+
+  a {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  strong { font-weight: 600; }
+  em     { font-style: italic; }
+
+  blockquote {
+    border-left: 4px solid var(--color-primary);
+    padding-left: 1rem;
+    font-style: italic;
+    color: var(--color-muted);
+    margin: 1.25rem 0;
+  }
+
+  hr {
+    border: 0;
+    border-top: 1px solid #e5e7eb;
+    margin: 1.5rem 0;
+  }
+
+  table {
+    width: 100%;
+    font-size: 0.875rem;
+    border-collapse: collapse;
+
+    th {
+      background: #f9fafb;
+      font-weight: 600;
+      text-align: left;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid #e5e7eb;
+    }
+
+    td {
+      padding: 0.5rem 0.75rem;
+      border: 1px solid #e5e7eb;
+    }
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 0.375rem;
+  }
+
+  // Headings inside editor content
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--color-success-dark);
+    margin-top: 1.5rem;
+    margin-bottom: 0.6rem;
+
+    &:first-child { margin-top: 0; }
+  }
+}

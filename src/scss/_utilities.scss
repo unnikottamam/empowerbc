@@ -1,0 +1,324 @@
+@use 'sass:map';
+
+// ─── Background texture utilities ─────────────────────────────────────────────
+//
+// SVG repeating sprite textures. Layer on top of any background-color.
+// All patterns use low-opacity strokes/fills so they work on light or dark bgs.
+//
+// Classes:
+//   .bg-texture-dots          — polka dot grid (20 px cell)
+//   .bg-texture-grid          — thin square grid lines (40 px cell)
+//   .bg-texture-cross         — plus/cross marks (32 px cell)
+//   .bg-texture-diagonal      — diagonal lines top-left → bottom-right (10 px cell)
+//   .bg-texture-diagonal-alt  — diagonal lines top-right → bottom-left (10 px cell)
+//   .bg-texture-noise         — grain/noise via SVG feTurbulence (200 px tile)
+//   .bg-texture-waves         — horizontal sine-wave lines (80 px cell)
+//   .bg-texture-zigzag        — chevron zigzag lines (20 px cell)
+//   .bg-texture-checkerboard  — subtle checkerboard (16 px cell)
+//   .bg-texture-circles       — hollow circle rings grid (30 px cell)
+//   .bg-texture-triangles     — triangle grid (40 px cell)
+//   .bg-texture-hexagon       — hexagonal grid (28 px cell)
+//   .bg-texture-topography    — concentric contour lines (200 px tile)
+//   .bg-texture-confetti      — scattered tiny shapes (60 px tile)
+//   .bg-texture-blob-sm       — small scattered organic blobs (200 px tile)
+//   .bg-texture-blob-lg       — large soft background blobs (400 px tile, no-repeat)
+//
+// Light-background variants (dark strokes, ~6-8 % opacity) are the default.
+// Add  .bg-texture--invert  to flip to white strokes for dark backgrounds.
+// ─────────────────────────────────────────────────────────────────────────────
+
+// Shared: all texture classes stack their image on top of the element's
+// existing background-color without overriding it.
+[class*="bg-texture-"] {
+  background-repeat: repeat;
+}
+
+.bg-texture-dots {
+  // 20×20 grid — single 2 px dot at top-left of each cell
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Ccircle cx='1.5' cy='1.5' r='1.5' fill='%23000' fill-opacity='0.07'/%3E%3C/svg%3E");
+  background-size: 20px 20px;
+}
+
+.bg-texture-grid {
+  // 40×40 cell — L-shaped path traces top + left edges → repeats into full grid
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M40 0H0V40' fill='none' stroke='%23000' stroke-opacity='0.07' stroke-width='0.75'/%3E%3C/svg%3E");
+  background-size: 40px 40px;
+}
+
+.bg-texture-cross {
+  // 32×32 cell — centred plus sign
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M16 8v16M8 16h16' stroke='%23000' stroke-opacity='0.08' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-size: 32px 32px;
+}
+
+.bg-texture-diagonal {
+  // 10×10 cell — single line from top-left to bottom-right
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Cpath d='M0 0l10 10' stroke='%23000' stroke-opacity='0.06' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 10px 10px;
+}
+
+.bg-texture-diagonal-alt {
+  // 10×10 cell — single line from top-right to bottom-left
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Cpath d='M10 0L0 10' stroke='%23000' stroke-opacity='0.06' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 10px 10px;
+}
+
+.bg-texture-noise {
+  // 200×200 tile — SVG feTurbulence grain, works as a subtle overlay
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+// Inverted variant — white strokes for dark backgrounds
+.bg-texture-dots.bg-texture--invert {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Ccircle cx='1.5' cy='1.5' r='1.5' fill='%23fff' fill-opacity='0.12'/%3E%3C/svg%3E");
+}
+.bg-texture-grid.bg-texture--invert {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M40 0H0V40' fill='none' stroke='%23fff' stroke-opacity='0.12' stroke-width='0.75'/%3E%3C/svg%3E");
+}
+.bg-texture-cross.bg-texture--invert {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M16 8v16M8 16h16' stroke='%23fff' stroke-opacity='0.14' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.bg-texture-diagonal.bg-texture--invert {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Cpath d='M0 0l10 10' stroke='%23fff' stroke-opacity='0.10' stroke-width='1'/%3E%3C/svg%3E");
+}
+.bg-texture-diagonal-alt.bg-texture--invert {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Cpath d='M10 0L0 10' stroke='%23fff' stroke-opacity='0.10' stroke-width='1'/%3E%3C/svg%3E");
+}
+
+// ── Extended patterns ─────────────────────────────────────────────────────────
+
+.bg-texture-waves {
+  // 80×20 cell — S-curve sine wave that tiles horizontally
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='20'%3E%3Cpath d='M0 10 C20 0 40 0 40 10 C40 20 60 20 80 10' fill='none' stroke='%23000' stroke-opacity='0.06' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 80px 20px;
+}
+
+.bg-texture-zigzag {
+  // 20×10 cell — chevron that tiles into a continuous zigzag
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10'%3E%3Cpath d='M0 0L10 10L20 0' fill='none' stroke='%23000' stroke-opacity='0.07' stroke-width='1' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-size: 20px 10px;
+}
+
+.bg-texture-checkerboard {
+  // 16×16 cell — two offset squares create a faint checkerboard
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect x='0' y='0' width='8' height='8' fill='%23000' fill-opacity='0.04'/%3E%3Crect x='8' y='8' width='8' height='8' fill='%23000' fill-opacity='0.04'/%3E%3C/svg%3E");
+  background-size: 16px 16px;
+}
+
+.bg-texture-circles {
+  // 30×30 cell — single hollow circle centred in each cell
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Ccircle cx='15' cy='15' r='11' fill='none' stroke='%23000' stroke-opacity='0.07' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 30px 30px;
+}
+
+.bg-texture-triangles {
+  // 40×20 cell — inverted + upright triangle pair that tiles into a grid
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20'%3E%3Cpath d='M0 20L20 0L40 20' fill='none' stroke='%23000' stroke-opacity='0.06' stroke-width='1' stroke-linejoin='round'/%3E%3Cpath d='M0 0L20 20L40 0' fill='none' stroke='%23000' stroke-opacity='0.06' stroke-width='1' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-size: 40px 20px;
+}
+
+.bg-texture-hexagon {
+  // 28×49 cell — pointy-top hexagon grid (flat sides meet adjacent tile edges)
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='49'%3E%3Cpath d='M14 1L27 8v14l-13 7L1 22V8Z' fill='none' stroke='%23000' stroke-opacity='0.07' stroke-width='1' stroke-linejoin='round'/%3E%3Cpath d='M1 22l13 7v14' fill='none' stroke='%23000' stroke-opacity='0.07' stroke-width='1'/%3E%3Cpath d='M27 22l-13 7' fill='none' stroke='%23000' stroke-opacity='0.07' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 28px 49px;
+}
+
+.bg-texture-topography {
+  // 200×200 tile — concentric organic contour lines, topographic-map style
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cpath d='M30 100C30 55 65 20 110 22S185 58 183 100 148 178 105 177 30 145 30 100Z' fill='none' stroke='%23000' stroke-opacity='0.05' stroke-width='1'/%3E%3Cpath d='M55 100C55 68 80 44 110 45S163 69 161 100 137 154 108 153 55 132 55 100Z' fill='none' stroke='%23000' stroke-opacity='0.05' stroke-width='1'/%3E%3Cpath d='M80 100C80 80 93 66 110 67S140 81 139 100 127 132 111 131 80 120 80 100Z' fill='none' stroke='%23000' stroke-opacity='0.05' stroke-width='1'/%3E%3Cpath d='M100 100C100 90 104 82 110 82S122 90 121 100 116 117 110 117 100 110 100 100Z' fill='none' stroke='%23000' stroke-opacity='0.05' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+.bg-texture-confetti {
+  // 60×60 tile — scattered small rotated rectangles and circles
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Crect x='8' y='4' width='5' height='3' rx='1' fill='%23000' fill-opacity='0.06' transform='rotate(20 10 5)'/%3E%3Crect x='38' y='18' width='4' height='3' rx='1' fill='%23000' fill-opacity='0.05' transform='rotate(-35 40 19)'/%3E%3Crect x='14' y='38' width='6' height='3' rx='1' fill='%23000' fill-opacity='0.06' transform='rotate(50 17 39)'/%3E%3Crect x='46' y='44' width='4' height='4' rx='1' fill='%23000' fill-opacity='0.05' transform='rotate(10 48 46)'/%3E%3Ccircle cx='28' cy='50' r='2' fill='%23000' fill-opacity='0.05'/%3E%3Ccircle cx='52' cy='8' r='2.5' fill='%23000' fill-opacity='0.04'/%3E%3Ccircle cx='4' cy='22' r='1.5' fill='%23000' fill-opacity='0.06'/%3E%3C/svg%3E");
+  background-size: 60px 60px;
+}
+
+.bg-texture-blob-sm {
+  // 200×200 tile — two small organic blob shapes scattered across the tile
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cpath d='M60 50C72 34 96 30 108 44S116 80 100 90 64 88 54 74 48 66 60 50Z' fill='%23000' fill-opacity='0.04'/%3E%3Cpath d='M148 130C158 116 178 115 185 128S186 158 172 164 146 160 140 148 138 144 148 130Z' fill='%23000' fill-opacity='0.04'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+.bg-texture-blob-lg {
+  // 400×400 tile — one large soft blob covering ~60% of the tile, no-repeat variant
+  // Use background-size to scale; pair with a section colour for tinted blob feel
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cpath d='M200 60C270 40 340 80 350 150S320 290 250 310 110 300 80 230 60 130 120 90 130 80 200 60Z' fill='%23000' fill-opacity='0.04'/%3E%3C/svg%3E");
+  background-size: 400px 400px;
+  background-position: center center;
+}
+
+// Inverted variants for the new patterns (white strokes on dark bgs)
+.bg-texture-waves.bg-texture--invert {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='20'%3E%3Cpath d='M0 10 C20 0 40 0 40 10 C40 20 60 20 80 10' fill='none' stroke='%23fff' stroke-opacity='0.10' stroke-width='1'/%3E%3C/svg%3E");
+}
+.bg-texture-zigzag.bg-texture--invert {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10'%3E%3Cpath d='M0 0L10 10L20 0' fill='none' stroke='%23fff' stroke-opacity='0.12' stroke-width='1' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.bg-texture-checkerboard.bg-texture--invert {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect x='0' y='0' width='8' height='8' fill='%23fff' fill-opacity='0.07'/%3E%3Crect x='8' y='8' width='8' height='8' fill='%23fff' fill-opacity='0.07'/%3E%3C/svg%3E");
+}
+.bg-texture-circles.bg-texture--invert {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Ccircle cx='15' cy='15' r='11' fill='none' stroke='%23fff' stroke-opacity='0.12' stroke-width='1'/%3E%3C/svg%3E");
+}
+.bg-texture-hexagon.bg-texture--invert {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='49'%3E%3Cpath d='M14 1L27 8v14l-13 7L1 22V8Z' fill='none' stroke='%23fff' stroke-opacity='0.12' stroke-width='1' stroke-linejoin='round'/%3E%3Cpath d='M1 22l13 7v14' fill='none' stroke='%23fff' stroke-opacity='0.12' stroke-width='1'/%3E%3Cpath d='M27 22l-13 7' fill='none' stroke='%23fff' stroke-opacity='0.12' stroke-width='1'/%3E%3C/svg%3E");
+}
+.bg-texture-topography.bg-texture--invert {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cpath d='M30 100C30 55 65 20 110 22S185 58 183 100 148 178 105 177 30 145 30 100Z' fill='none' stroke='%23fff' stroke-opacity='0.08' stroke-width='1'/%3E%3Cpath d='M55 100C55 68 80 44 110 45S163 69 161 100 137 154 108 153 55 132 55 100Z' fill='none' stroke='%23fff' stroke-opacity='0.08' stroke-width='1'/%3E%3Cpath d='M80 100C80 80 93 66 110 67S140 81 139 100 127 132 111 131 80 120 80 100Z' fill='none' stroke='%23fff' stroke-opacity='0.08' stroke-width='1'/%3E%3Cpath d='M100 100C100 90 104 82 110 82S122 90 121 100 116 117 110 117 100 110 100 100Z' fill='none' stroke='%23fff' stroke-opacity='0.08' stroke-width='1'/%3E%3C/svg%3E");
+}
+.bg-texture-blob-sm.bg-texture--invert {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cpath d='M60 50C72 34 96 30 108 44S116 80 100 90 64 88 54 74 48 66 60 50Z' fill='%23fff' fill-opacity='0.07'/%3E%3Cpath d='M148 130C158 116 178 115 185 128S186 158 172 164 146 160 140 148 138 144 148 130Z' fill='%23fff' fill-opacity='0.07'/%3E%3C/svg%3E");
+}
+.bg-texture-blob-lg.bg-texture--invert {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cpath d='M200 60C270 40 340 80 350 150S320 290 250 310 110 300 80 230 60 130 120 90 130 80 200 60Z' fill='%23fff' fill-opacity='0.06'/%3E%3C/svg%3E");
+}
+
+// ─── Spacing utilities ────────────────────────────────────────────────────────
+//
+// Semantic spacing scale for sections and layout blocks.
+// Each size has a mobile value and a larger value at the lg breakpoint.
+//
+//  sm  →  1rem   / 1.5rem
+//  md  →  2rem   / 3rem
+//  lg  →  3rem   / 5rem
+//  xl  →  4rem   / 7rem
+//
+// Classes generated:
+//   Padding:  pt-sm  pb-sm  py-sm  px-sm  pl-sm  pr-sm  (…md / lg / xl)
+//   Margin:   mt-sm  mb-sm  my-sm  mx-sm  ml-sm  mr-sm  (…md / lg / xl)
+//
+// Usage: add directly to any element in PHP / Twig templates.
+// No @layer wrapper — unlayered CSS has the highest cascade priority so these
+// will always win over Tailwind's base/component layered styles.
+// ─────────────────────────────────────────────────────────────────────────────
+
+$spacing-scale: (
+  'sm': (mob: 1rem,   desk: 1.5rem),
+  'md': (mob: 2rem,   desk: 3rem),
+  'lg': (mob: 3rem,   desk: 5rem),
+  'xl': (mob: 4rem,   desk: 7rem),
+);
+
+@each $size, $vals in $spacing-scale {
+  $mob:  map.get($vals, mob);
+  $desk: map.get($vals, desk);
+
+  // ── Padding ────────────────────────────────────────────────────────────────
+
+  .pt-#{$size} {
+    padding-top: $mob;
+    @media (min-width: 1024px) { padding-top: $desk; }
+  }
+
+  .pb-#{$size} {
+    padding-bottom: $mob;
+    @media (min-width: 1024px) { padding-bottom: $desk; }
+  }
+
+  .py-#{$size} {
+    padding-top:    $mob;
+    padding-bottom: $mob;
+    @media (min-width: 1024px) {
+      padding-top:    $desk;
+      padding-bottom: $desk;
+    }
+  }
+
+  .pl-#{$size} {
+    padding-left: $mob;
+    @media (min-width: 1024px) { padding-left: $desk; }
+  }
+
+  .pr-#{$size} {
+    padding-right: $mob;
+    @media (min-width: 1024px) { padding-right: $desk; }
+  }
+
+  .px-#{$size} {
+    padding-left:  $mob;
+    padding-right: $mob;
+    @media (min-width: 1024px) {
+      padding-left:  $desk;
+      padding-right: $desk;
+    }
+  }
+
+  // ── Margin ─────────────────────────────────────────────────────────────────
+
+  .mt-#{$size} {
+    margin-top: $mob;
+    @media (min-width: 1024px) { margin-top: $desk; }
+  }
+
+  .mb-#{$size} {
+    margin-bottom: $mob;
+    @media (min-width: 1024px) { margin-bottom: $desk; }
+  }
+
+  .my-#{$size} {
+    margin-top:    $mob;
+    margin-bottom: $mob;
+    @media (min-width: 1024px) {
+      margin-top:    $desk;
+      margin-bottom: $desk;
+    }
+  }
+
+  .ml-#{$size} {
+    margin-left: $mob;
+    @media (min-width: 1024px) { margin-left: $desk; }
+  }
+
+  .mr-#{$size} {
+    margin-right: $mob;
+    @media (min-width: 1024px) { margin-right: $desk; }
+  }
+
+  .mx-#{$size} {
+    margin-left:  $mob;
+    margin-right: $mob;
+    @media (min-width: 1024px) {
+      margin-left:  $desk;
+      margin-right: $desk;
+    }
+  }
+}
+
+// ─── Color Utility Classes ──────────────────────────────────────────────────
+//
+// Manual generation of color utilities to ensure availability independent of 
+// Tailwind JIT. These map directly to the --color-* CSS variables.
+//
+// Use: .bg-{role}, .text-{role}, .border-{role}
+// And: .bg-{role}-{variant}, .text-{role}-{variant}, .border-{role}-{variant}
+// ─────────────────────────────────────────────────────────────────────────────
+$brand-roles: ('primary', 'secondary', 'accent', 'success', 'danger', 'warning', 'info', 'light', 'dark', 'muted');
+$brand-variants: ('dark', 'light');
+
+@each $role in $brand-roles {
+  // Base classes (e.g., .bg-primary)
+  .bg-#{$role} { background-color: var(--color-#{$role}) !important; }
+  .text-#{$role} { color: var(--color-#{$role}) !important; }
+  .border-#{$role} { border-color: var(--color-#{$role}) !important; }
+
+  // Variant classes (e.g., .bg-primary-dark)
+  @each $variant in $brand-variants {
+    .bg-#{$role}-#{$variant} { background-color: var(--color-#{$role}-#{$variant}) !important; }
+    .text-#{$role}-#{$variant} { color: var(--color-#{$role}-#{$variant}) !important; }
+    .border-#{$role}-#{$variant} { border-color: var(--color-#{$role}-#{$variant}) !important; }
+  }
+}
+
+// ─── Alert modifier utilities (Legacy support) ──────────────────────────
+// Refactored to use the central design system variables.
+.cf-alert--success {
+  background-color: var(--color-success-light);
+  color: var(--color-success-dark);
+}
+.cf-alert--error {
+  background-color: var(--color-danger-light);
+  color: var(--color-danger-dark);
+}

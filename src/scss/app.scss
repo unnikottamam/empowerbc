@@ -1,0 +1,36 @@
+// ─── SCSS modules ─────────────────────────────────────────────────────────────
+// @use must be declared before any other rules (Sass requirement).
+// 'as *' exposes all variables so they can be used in @layer base below.
+@use 'variables' as *;  // emits the :root { --color-* } block
+@use 'base';
+@use 'components';
+@use 'utilities';
+@use 'session';
+
+// ─── Splide core ──────────────────────────────────────────────────────────────
+@use '@splidejs/splide/css/core';
+
+// ─── Tailwind ─────────────────────────────────────────────────────────────────
+@tailwind base;
+
+// ─── Heading styles ───────────────────────────────────────────────────────────
+// MUST be declared inside @layer base AFTER @tailwind.
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: $font-heading;
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: var(--color-dark);
+  }
+
+  h1 { font-size: clamp(2.25rem,  5vw,   4rem);    } // 36 → 72 px
+  h2 { font-size: clamp(1.875rem, 4vw,   3rem);    } // 30 → 54 px
+  h3 { font-size: clamp(1.5rem,   3vw,   2.25rem); } // 24 → 40 px
+  h4 { font-size: clamp(1.25rem,  2.5vw, 1.75rem); } // 20 → 31 px
+  h5 { font-size: clamp(1.125rem, 2vw,   1.5rem);  } // 18 → 27 px
+  h6 { font-size: clamp(1rem,     1.5vw, 1.25rem); } // 16 → 22 px
+}
+
+@tailwind components;
+@tailwind utilities;

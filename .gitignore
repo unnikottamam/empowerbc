@@ -1,0 +1,16 @@
+# Dependencies
+/node_modules/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+
+# Logs & build diagnostics
+*.log
+build_error.txt
+build_output.txt
+
+# Compiled source maps (the minified app.css/app.js in public/ ARE committed
+# so the theme renders on hosts without a build step, e.g. Bluehost)
+public/**/*.map

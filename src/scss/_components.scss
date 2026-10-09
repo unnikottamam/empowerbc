@@ -1,0 +1,3674 @@
+@use 'variables' as *;
+
+// ─── Shared mixin — base button chrome ────────────────────────────────────────
+// Applied via @include so each variant gets its own flat ruleset
+// (avoids @apply-on-component-class quirks in Tailwind).
+@mixin btn-base {
+  @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium rounded border border-transparent cursor-pointer select-none transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+// ─── Components ───────────────────────────────────────────────────────────────
+@layer components {
+
+  // ── Buttons ─────────────────────────────────────────────────────────────────
+
+  .btn-primary {
+    @include btn-base;
+    @apply bg-primary text-white hover:bg-primary-dark focus:ring-primary;
+  }
+
+  .btn-secondary {
+    @include btn-base;
+    @apply bg-secondary text-white hover:opacity-90 focus:ring-secondary;
+  }
+
+  .btn-accent {
+    @include btn-base;
+    @apply bg-accent text-white hover:bg-accent-dark focus:ring-accent;
+  }
+
+  .btn-success {
+    @include btn-base;
+    @apply bg-success text-white hover:opacity-90 focus:ring-success;
+  }
+
+  .btn-danger {
+    @include btn-base;
+    @apply bg-danger text-white hover:opacity-90 focus:ring-danger;
+  }
+
+  // Outlined — border only, fills on hover
+  .btn-outline {
+    @include btn-base;
+    @apply border-primary text-primary bg-transparent hover:bg-primary hover:text-white focus:ring-primary;
+  }
+
+  // Ghost — no border, subtle fill on hover
+  .btn-ghost {
+    @include btn-base;
+    @apply text-primary bg-transparent hover:bg-primary/10 focus:ring-primary;
+  }
+
+  // ── Button size modifiers — pair with any btn-* variant ─────────────────────
+  .btn-xs {
+    @apply px-2.5 py-1 text-xs gap-1 rounded-sm;
+  }
+
+  .btn-sm {
+    @apply px-3 py-1.5 text-xs gap-1.5;
+  }
+
+  .btn-md {
+    @apply px-4 py-2 text-sm gap-2;
+  }
+
+  // default — explicit override
+  .btn-lg {
+    @apply px-5 py-2.5 text-base gap-2;
+  }
+
+  .btn-xl {
+    @apply px-6 py-3 text-lg gap-2.5 rounded-lg;
+  }
+
+  .btn-2xl {
+    @apply px-8 py-4 text-xl gap-3 rounded-xl;
+  }
+
+  // Full-width helper
+  .btn-block {
+    @apply w-full justify-center;
+  }
+
+
+  // ── Cards ────────────────────────────────────────────────────────────────────
+
+  .card {
+    @apply bg-white rounded-lg border border-gray-100 shadow-sm overflow-hidden transition-all duration-300;
+
+    &:hover {
+      @apply shadow-xl -translate-y-1.5;
+      border-color: rgba(0, 0, 0, 0.1);
+    }
+  }
+
+  .card-header {
+    @apply px-6 py-4 border-b border-gray-100 font-semibold text-dark;
+  }
+
+  .card-body {
+    @apply px-6 py-5;
+  }
+
+  .card-footer {
+    @apply px-6 py-4 border-t border-gray-100 bg-light text-sm text-muted;
+  }
+
+
+  // ── Badges ───────────────────────────────────────────────────────────────────
+  // Base — always add alongside a color variant
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-primary {
+    @apply bg-primary/10 text-primary;
+  }
+
+  .badge-success {
+    @apply bg-success/10 text-success;
+  }
+
+  .badge-danger {
+    @apply bg-danger/10 text-danger;
+  }
+
+  .badge-warning {
+    @apply bg-warning/20 text-dark;
+  }
+
+  .badge-info {
+    @apply bg-info/10 text-info;
+  }
+
+  .badge-muted {
+    @apply bg-gray-100 text-muted;
+  }
+
+
+  // ── Alerts ───────────────────────────────────────────────────────────────────
+
+  .alert {
+    @apply flex items-start gap-3 p-4 rounded-lg text-sm border;
+  }
+
+  .alert-info {
+    @apply bg-info/10 text-info border-info/20;
+  }
+
+  .alert-success {
+    @apply bg-success/10 text-success border-success/20;
+  }
+
+  .alert-warning {
+    @apply bg-warning/10 text-dark border-warning/30;
+  }
+
+  .alert-danger {
+    @apply bg-danger/10 text-danger border-danger/20;
+  }
+
+
+  // ── Form elements ─────────────────────────────────────────────────────────────
+
+  .form-label {
+    @apply block text-sm font-medium text-dark mb-1;
+  }
+
+  .form-input {
+    @apply block w-full px-3 py-2 text-sm text-dark bg-white border border-gray-300 rounded placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary disabled:bg-light disabled:cursor-not-allowed transition-colors duration-150;
+  }
+
+  .form-select {
+    @apply form-input appearance-none pr-8 bg-no-repeat;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748B' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-position: right 0.75rem center;
+  }
+
+  .form-textarea {
+    @apply form-input resize-y min-h-24;
+  }
+
+  .form-error {
+    @apply text-xs text-danger mt-1;
+  }
+
+  .form-hint {
+    @apply text-xs text-muted mt-1;
+  }
+
+
+  // ── Custom logo (header) ─────────────────────────────────────────────────────
+  // Circular medallion that hangs below the header. translateY is controlled here
+  // (not via a Tailwind class) so we can set different values per breakpoint and
+  // reduce on scroll without fighting Tailwind's CSS-variable transform stack.
+
+  .custom-logo-wrap {
+    position: relative;
+    z-index: 10;
+    // Mobile: 32% of 100px = 32px hang
+    transform: translateY(34%);
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+
+    @media (min-width: 1024px) {
+      // Desktop: 50% of 140px = 70px hang
+      transform: translateY(58%);
+    }
+
+    // ── Scroll-shrink state ── added by JS when page is not at the top ──────
+    // Dimensions and hang reduce smoothly while scrolling.
+    .is-scrolled & {
+      transform: translateY(20%);
+
+      @media (min-width: 1024px) {
+        transform: translateY(28%);
+      }
+    }
+
+    // The <a> is the circle frame
+    .custom-logo-link {
+      @apply rounded-lg;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      padding: 0.25rem;
+      background-color: #ffffff;
+      // Transition covers size, shadow, and any hover transform
+      transition:
+        width 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+        height 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+        box-shadow 0.25s ease,
+        transform 0.25s ease;
+
+      // ── Mobile default ────────────────────────────────────────────────────
+      width: 92px;  /* Reduced 20% from 115px */
+      height: 92px;
+      box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.20),
+        0 3px 10px rgba(0, 0, 0, 0.12),
+        0 0 0 3px rgba(255, 255, 255, 0.16);
+
+      // ── Desktop default ───────────────────────────────────────────────────
+      @media (min-width: 1024px) {
+        width: 138px; /* Reduced 20% from 172px */
+        height: 138px;
+        box-shadow:
+          0 12px 40px rgba(0, 0, 0, 0.22),
+          0 4px 16px rgba(0, 0, 0, 0.14),
+          0 0 0 4px rgba(255, 255, 255, 0.18);
+      }
+
+      &:hover {
+        box-shadow:
+          0 18px 52px rgba(0, 0, 0, 0.28),
+          0 6px 20px rgba(0, 0, 0, 0.16),
+          0 0 0 5px rgba(255, 255, 255, 0.26);
+        transform: translateY(-3px);
+      }
+
+      // ── Mobile scrolled ───────────────────────────────────────────────────
+      .is-scrolled & {
+        width: 67px;  /* Reduced 20% from 84px */
+        height: 67px;
+        box-shadow:
+          0 4px 14px rgba(0, 0, 0, 0.16),
+          0 2px 6px rgba(0, 0, 0, 0.10),
+          0 0 0 2px rgba(255, 255, 255, 0.14);
+      }
+
+      // ── Desktop scrolled ──────────────────────────────────────────────────
+      @media (min-width: 1024px) {
+        .is-scrolled & {
+          width: 88px;  /* Reduced 20% from 110px */
+          height: 88px;
+        }
+      }
+    }
+
+    // Logo image — breathing room inside the circle
+    img,
+    .custom-logo {
+      display: block;
+      object-fit: contain;
+      transition:
+        width 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+        height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      width: 100%;
+      height: 100%;
+      padding: 0.25rem;
+    }
+  }
+
+  // ── Footer logo ───────────────────────────────────────────────────────────
+
+  .footer-logo-wrap {
+    a {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .footer-logo-img {
+      display: block;
+      max-height: 118px;
+      width: auto;
+      height: auto;
+    }
+  }
+
+  // ── Footer brand content (ACF wysiwyg) ────────────────────────────────────
+
+  .footer-brand-content {
+    p {
+      margin-bottom: 0.5rem;
+    }
+
+    a {
+      @apply text-gray-300 hover:text-white transition-colors duration-150;
+    }
+  }
+
+  // ── Footer map ────────────────────────────────────────────────────────────
+
+  .footer-map {
+    iframe {
+      display: block;
+      width: 100%;
+      height: 180px;
+      border: 0;
+    }
+  }
+
+
+  // ── Layout helpers ────────────────────────────────────────────────────────────
+
+  .section {
+    @apply py-16;
+  }
+
+  .container-site {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+
+  // ── WordPress core/paragraph block ────────────────────────────────────────────
+  // Gives standalone paragraph blocks the same container width and vertical
+  // breathing room as ACF section blocks.
+
+  .wp-block-paragraph {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 text-base;
+  }
+
+
+  // ── Navigation — shared by desktop header nav and mobile drawer ──────────────
+  // Mobile (drawer): stacked block links.
+  // Desktop (lg+)  : horizontal inline links filling the header height.
+
+  .nav-link {
+    @apply relative flex items-center w-full px-3 py-3 text-base font-medium text-dark rounded-lg hover:bg-gray-50 hover:text-primary transition-colors duration-150;
+
+    // Desktop overrides — fill full header height, no padding (text centers naturally).
+    @apply lg:inline-flex lg:h-full lg:w-auto lg:px-4 lg:py-0 lg:rounded-none lg:text-base lg:font-semibold lg:text-gray-300 lg:hover:bg-transparent lg:hover:text-white;
+  }
+
+  .nav-link-active {
+    @apply text-primary lg:text-white;
+
+    &::after {
+      content: '';
+      // Hidden on mobile drawer; visible active indicator on desktop.
+      display: none;
+      @apply absolute bottom-0 inset-x-0 h-1 bg-accent;
+    }
+
+    @screen lg {
+      &::after {
+        display: block;
+      }
+    }
+  }
+
+  .dropdown-item {
+    // Mobile (inside accordion panel): subdued sublink style.
+    @apply flex items-center w-full py-2.5 text-sm text-muted hover:text-primary transition-colors duration-150;
+
+    // Desktop (inside hover dropdown panel): full dropdown item style.
+    @apply lg:gap-2.5 lg:px-4 lg:py-2.5 lg:text-dark lg:hover:bg-primary/5;
+  }
+
+
+  // ── Footer ───────────────────────────────────────────────────────────────────
+
+  .footer-heading {
+    @apply text-sm font-semibold text-white tracking-widest mb-4 uppercase;
+  }
+
+  .footer-link {
+    @apply text-sm text-white/70 hover:text-white transition-colors duration-150;
+  }
+
+  .footer-social {
+    @apply flex items-center justify-center w-10 h-10 rounded-lg bg-white/5 hover:text-white hover:bg-primary transition-colors duration-150;
+    color: var(--color-secondary);
+  }
+
+  .footer-contact-icon {
+    color: var(--color-secondary);
+  }
+
+  .footer-copyright-bar {
+    background-color: rgba(0, 0, 0, 0.35);
+    @apply text-white/70 text-sm;
+  }
+
+  .footer-crafted-by {
+    @apply text-white/40 text-xs flex items-center gap-1;
+
+    &__link {
+      @apply text-white/60 font-medium underline decoration-dotted underline-offset-2;
+      transition: color 0.15s ease;
+
+      &:hover {
+        @apply text-white;
+      }
+    }
+  }
+
+
+  // ── ACF blocks ────────────────────────────────────────────────────────────────
+
+  // Outer section wrapper shared by all ACF blocks.
+  .empower-block {
+    position: relative; // bg-image covers don't bleed outside the section.
+  }
+
+  // Empty-state shown in the editor when no items have been added yet.
+  .empower-block-empty-state {
+    @apply flex items-center justify-center py-10 rounded-lg text-muted text-sm;
+    border: 2px dashed theme('colors.gray.200');
+  }
+
+
+  // ── Block rich-text content (.block-content) ──────────────────────────────────
+  // Prose styles scoped to wysiwyg output inside block templates.
+
+  .block-content {
+    @apply text-current leading-relaxed;
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      line-height: 1.15;
+      @apply text-current mb-3 mt-6;
+
+      &:first-child {
+        margin-top: 0;
+      }
+    }
+
+    p {
+      @apply mb-4;
+    }
+
+    >*:last-child {
+      margin-bottom: 0;
+    }
+
+    a {
+      @apply text-primary underline underline-offset-2 hover:text-primary-dark transition-colors duration-150;
+    }
+
+    ul,
+    ol {
+      @apply mb-4 pl-5 space-y-1;
+    }
+
+    ul {
+      @apply list-disc;
+    }
+
+    ol {
+      @apply list-decimal;
+    }
+
+    strong {
+      @apply font-semibold;
+    }
+
+    em {
+      @apply italic;
+    }
+
+    blockquote {
+      @apply border-l-4 border-primary pl-4 italic text-muted my-4;
+    }
+
+    img {
+      @apply max-w-full h-auto rounded;
+    }
+
+    hr {
+      @apply my-6 border-gray-200;
+    }
+
+    table {
+      @apply w-full text-sm border-collapse;
+
+      th {
+        @apply bg-gray-50 font-semibold text-left px-3 py-2 border border-gray-200;
+      }
+
+      td {
+        @apply px-3 py-2 border border-gray-200;
+      }
+    }
+  }
+
+
+  // ── Banner Carousel ───────────────────────────────────────────────────────────
+  //
+  // Height strategy — pure CSS, zero JS:
+  //
+  //  1. Equal height across all slides
+  //     Splide (type:'slide') renders .splide__list as a flex row.
+  //     align-items: stretch makes every slide fill the height of the
+  //     tallest sibling automatically — no JS measurement needed.
+  //
+  //  2. Height per slide = max(image height, content height)
+  //     .slide-frame uses CSS Grid with a single named area ('stack').
+  //     Both .slide-media and .slide-content are placed in that area
+  //     so they overlap. The grid row intrinsically sizes to the tallest
+  //     child *before* applying align-self:stretch, so whichever child
+  //     is taller wins. The image then stretches to fill via object-fit.
+
+  .empower-carousel {
+
+    // ── Equal-height across slides ─────────────────────────────────────────
+    .splide__list {
+      align-items: stretch; // all slides match the tallest
+    }
+
+    .splide__slide {
+      height: auto; // let content drive height, not Splide's inline style
+    }
+
+    // ── Per-slide layout: CSS grid stacking ────────────────────────────────
+    // image and content sit in the same grid cell; cell height = max of both.
+    .slide-frame {
+      display: grid;
+      grid-template-areas: 'stack';
+      width: 100%;
+      height: 100%; // fill the flex-equalised slide height
+    }
+
+    .slide-media {
+      grid-area: stack;
+      align-self: stretch; // expand to fill once grid height is resolved
+      min-height: 0; // allow shrinking inside grid
+
+      img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+      }
+    }
+
+    // Overlay sits between media and content in paint order (z-index).
+    .slide-overlay {
+      grid-area: stack;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    // Content scrim: gradient behind text that fades into the image.
+    // Mobile: rises from bottom. Desktop (lg+): grows from left.
+    .slide-content-scrim {
+      grid-area: stack;
+      pointer-events: none;
+      z-index: 1;
+
+      // Mobile default: bottom-to-top gradient
+      &[data-scrim="light"] {
+        background: linear-gradient(to top, rgba(0, 0, 0, .42) 0%, rgba(0, 0, 0, .18) 42%, transparent 68%);
+
+        @screen lg {
+          background: linear-gradient(to right, rgba(0, 0, 0, .42) 0%, rgba(0, 0, 0, .18) 42%, transparent 65%);
+        }
+      }
+
+      &[data-scrim="medium"] {
+        background: linear-gradient(to top, rgba(0, 0, 0, .68) 0%, rgba(0, 0, 0, .36) 42%, transparent 70%);
+
+        @screen lg {
+          background: linear-gradient(to right, rgba(0, 0, 0, .68) 0%, rgba(0, 0, 0, .36) 42%, transparent 65%);
+        }
+      }
+
+      &[data-scrim="dark"] {
+        background: linear-gradient(to top, rgba(0, 0, 0, .88) 0%, rgba(0, 0, 0, .58) 42%, transparent 72%);
+
+        @screen lg {
+          background: linear-gradient(to right, rgba(0, 0, 0, .88) 0%, rgba(0, 0, 0, .58) 42%, transparent 65%);
+        }
+      }
+    }
+
+    // Content overlays the image; flex-centres its children vertically.
+    // Mobile: centred text with extra horizontal padding so arrows don't clip.
+    // Desktop (lg+): left-aligned, container-site handles horizontal spacing.
+
+    // Image credit / caption — bottom-right corner of slide frame.
+    .slide-caption {
+      grid-area: stack;
+      align-self: end;
+      justify-self: end;
+      position: relative;
+      z-index: 3;
+      margin: 0;
+      padding: 0.3rem 0.75rem;
+      font-size: 0.8rem;
+      line-height: 1.4;
+      color: rgba(255, 255, 255, 0.88);
+      background: rgba(0, 0, 0, 0.75);
+      border-radius: 0.25rem 0 0 0;
+      letter-spacing: 0.01em;
+      pointer-events: none;
+    }
+
+    .slide-content,
+    .slide-content .block-content {
+      line-height: 1.3;
+    }
+
+    .slide-content {
+      grid-area: stack;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      
+      // Vertical Alignment: Bottom on mobile
+      align-self: end;
+      justify-content: flex-end;
+      align-items: center;       // Horizontal center on mobile
+      
+      // Vertical rhythm
+      padding-top: 4rem;
+      padding-bottom: 8rem;      // Significant bottom padding as requested
+
+      @screen lg {
+        align-self: stretch;     // Fill height so justify-center works
+        justify-content: center; // Vertical centering on desktop
+        align-items: flex-start; // Horizontal left-align on desktop
+        padding-top: 6rem;
+        padding-bottom: 6rem;
+      }
+
+      // Horizontal: enough room so arrows (mobile ~2.5rem + 1rem gap) don't cover text.
+      padding-left: 2rem;
+      padding-right: 2rem;
+
+      @screen sm {
+        padding-left: 5rem;
+        padding-right: 5rem;
+      }
+
+      @screen lg {
+        padding-left: 0;
+        padding-right: 0;
+      }
+    }
+
+    // ── Splide arrows ──────────────────────────────────────────────────────
+    // Hidden by default; slide in from their respective sides when the
+    // carousel is hovered. Individual arrow hover adds a spring scale.
+
+    .splide__arrow {
+      position: absolute;
+      top: 50%;
+      z-index: 10;
+
+      // Size — smaller on mobile, fuller on desktop
+      width: 2.25rem;
+      height: 2.25rem;
+
+      @screen sm {
+        width: 2.75rem;
+        height: 2.75rem;
+      }
+
+      @screen lg {
+        width: 3.25rem;
+        height: 3.25rem;
+      }
+
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      background-color: var(--color-primary);
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      // Default: invisible and nudged off to each side
+      opacity: 0;
+      transition: opacity 220ms ease,
+      background-color 180ms ease,
+      border-color 180ms ease,
+      transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      svg {
+        fill: none;
+        stroke: white;
+        stroke-width: 1.25;
+        flex-shrink: 0;
+        width: 1rem;
+        height: 1rem;
+
+        @screen sm {
+          width: 1.2rem;
+          height: 1.2rem;
+        }
+
+        @screen lg {
+          width: 1.375rem;
+          height: 1.375rem;
+        }
+      }
+
+      // Prev: flipped chevron, starts nudged left
+      &.splide__arrow--prev {
+        left: 0.75rem;
+
+        @screen sm {
+          left: 1.25rem;
+        }
+
+        @screen lg {
+          left: 2.5rem;
+        }
+
+        transform: translateY(-50%) translateX(-0.6rem);
+
+        svg {
+          transform: scaleX(-1);
+        }
+      }
+
+      // Next: starts nudged right
+      &.splide__arrow--next {
+        right: 0.75rem;
+
+        @screen sm {
+          right: 1.25rem;
+        }
+
+        @screen lg {
+          right: 2.5rem;
+        }
+
+        transform: translateY(-50%) translateX(0.6rem);
+      }
+
+      &:focus-visible {
+        outline: 2px solid white;
+        outline-offset: 3px;
+      }
+    }
+
+    // Reveal arrows on carousel hover
+    &:hover .splide__arrow {
+      opacity: 1;
+
+      &.splide__arrow--prev {
+        transform: translateY(-50%) translateX(0);
+      }
+
+      &.splide__arrow--next {
+        transform: translateY(-50%) translateX(0);
+      }
+
+      // Scale up when hovering the arrow itself
+      &.splide__arrow--prev:hover,
+      &.splide__arrow--next:hover {
+        background-color: var(--color-primary-dark);
+        border-color: rgba(255, 255, 255, 0.5);
+        transform: translateY(-50%) scale(1.12);
+      }
+    }
+
+    // ── Splide pagination dots ─────────────────────────────────────────────
+    // Core CSS gives us flex centering but no absolute position or bottom.
+
+    .splide__pagination {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 0;
+      right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.375rem;
+      z-index: 10;
+      pointer-events: none;
+
+      @screen lg {
+        bottom: 2rem;
+      }
+
+      li {
+        pointer-events: auto;
+      }
+
+      .splide__pagination__page {
+        display: block;
+        width: 8px;
+        height: 8px;
+        border-radius: 9999px;
+        border: none;
+        padding: 0;
+        cursor: pointer;
+        background-color: rgba(255, 255, 255, 0.45);
+
+        // Animate width (pill expand) and opacity
+        transition:
+          width 250ms cubic-bezier(0.34, 1.56, 0.64, 1),
+          background-color 200ms ease,
+          transform 180ms ease;
+
+        &:hover {
+          background-color: rgba(255, 255, 255, 0.75);
+          transform: scale(1.25);
+        }
+
+        &.is-active {
+          width: 28px;
+          background-color: white;
+          transform: none; // pill shape already signals active state
+        }
+      }
+    }
+  }
+
+
+  // ── Banner (single-slide variant) ─────────────────────────────────────────────
+  // Reuses the same CSS grid-stacking approach as carousel slides.
+  // height = max(image natural height, content height) — pure CSS, zero JS.
+
+  .empower-banner {
+
+    .slide-frame {
+      display: grid;
+      grid-template-areas: 'stack';
+      width: 100%;
+    }
+
+    .slide-media {
+      grid-area: stack;
+      align-self: stretch;
+      min-height: 0;
+
+      img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+      }
+    }
+
+    .slide-overlay {
+      grid-area: stack;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    // Content scrim: gradient behind text that fades into the image.
+    // Mobile: rises from bottom. Desktop (lg+): grows from left.
+    .slide-content-scrim {
+      grid-area: stack;
+      pointer-events: none;
+      z-index: 1;
+
+      // Mobile default: bottom-to-top gradient
+      &[data-scrim="light"] {
+        background: linear-gradient(to top, rgba(0, 0, 0, .42) 0%, rgba(0, 0, 0, .18) 42%, transparent 68%);
+
+        @screen lg {
+          background: linear-gradient(to right, rgba(0, 0, 0, .42) 0%, rgba(0, 0, 0, .18) 42%, transparent 65%);
+        }
+      }
+
+      &[data-scrim="medium"] {
+        background: linear-gradient(to top, rgba(0, 0, 0, .68) 0%, rgba(0, 0, 0, .36) 42%, transparent 70%);
+
+        @screen lg {
+          background: linear-gradient(to right, rgba(0, 0, 0, .68) 0%, rgba(0, 0, 0, .36) 42%, transparent 65%);
+        }
+      }
+
+      &[data-scrim="dark"] {
+        background: linear-gradient(to top, rgba(0, 0, 0, .88) 0%, rgba(0, 0, 0, .58) 42%, transparent 72%);
+
+        @screen lg {
+          background: linear-gradient(to right, rgba(0, 0, 0, .88) 0%, rgba(0, 0, 0, .58) 42%, transparent 65%);
+        }
+      }
+    }
+
+
+    // Image credit / caption — bottom-right corner of slide frame.
+    .slide-caption {
+      grid-area: stack;
+      align-self: end;
+      justify-self: end;
+      position: relative;
+      z-index: 3;
+      margin: 0;
+      padding: 0.3rem 0.75rem;
+      font-size: 0.8rem;
+      line-height: 1.4;
+      color: rgba(255, 255, 255, 0.88);
+      background: rgba(0, 0, 0, 0.75);
+      border-radius: 0.25rem 0 0 0;
+      letter-spacing: 0.01em;
+      pointer-events: none;
+    }
+
+    .slide-content,
+    .slide-content .block-content {
+      line-height: 1.3;
+    }
+
+    .slide-content {
+      grid-area: stack;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+
+      // Vertical Alignment: Bottom on mobile
+      align-self: end;
+      justify-content: flex-end;
+      align-items: center;       // Horizontal center on mobile
+      
+      padding-top: 4rem;
+      padding-bottom: 8rem;
+
+      @screen lg {
+        align-self: stretch;
+        justify-content: center; // Vertical centering on desktop
+        align-items: flex-start; // Horizontal left-align on desktop
+        padding-top: 6rem;
+        padding-bottom: 6rem;
+      }
+    }
+  }
+
+
+  // ── Section background caption (all section blocks with bg_image) ─────────────
+  .section-bg-caption {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    z-index: 5;
+    margin: 0;
+    padding: 0.25rem 0.625rem;
+    font-size: 0.6875rem;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.75);
+    background: rgba(0, 0, 0, 0.35);
+    border-radius: 0.25rem 0 0 0;
+    letter-spacing: 0.01em;
+    pointer-events: none;
+  }
+
+
+  // ── Audio trigger button (inline, inside Video block content) ─────────────────
+
+  .empower-audio-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    cursor: pointer;
+    vertical-align: middle;
+    font-size: 0.55em; // scales with parent (h3, p, em …)
+    font-weight: 600;
+    line-height: 1;
+    color: inherit;
+    background: none;
+    padding: 0.35em 0.7em 0.35em 0.5em;
+    border-radius: 2rem;
+    border: 1.5px solid currentColor;
+    opacity: 0.75;
+    white-space: nowrap;
+    transition: opacity 0.15s ease, background 0.15s ease;
+
+    &:hover {
+      opacity: 1;
+      background: rgba(0, 0, 0, 0.06);
+    }
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
+
+    &.is-active {
+      opacity: 1;
+    }
+
+    &.is-playing svg {
+      animation: empower-audio-pulse 1.2s ease-in-out infinite alternate;
+    }
+  }
+
+  @keyframes empower-audio-pulse {
+    from {
+      opacity: 0.6;
+      transform: scale(0.92);
+    }
+
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+
+  // ── Document Library ──────────────────────────────────────────────────────────
+
+  .doc-search-wrap {
+    @apply mb-6;
+  }
+
+  .doc-search-field {
+    @apply relative max-w-md;
+  }
+
+  .doc-search-icon {
+    @apply absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted pointer-events-none;
+  }
+
+  .doc-search-input {
+    @apply pl-10;
+  }
+
+  .doc-list {
+    @apply flex flex-col divide-y divide-gray-100 overflow-hidden rounded-xl;
+    border: 1px solid theme('colors.gray.100');
+  }
+
+  .doc-item {
+    @apply flex items-start gap-4 px-5 py-5 bg-white;
+    box-shadow: inset 3px 0 0 transparent, 0 0 0 0 transparent;
+    transition: background-color 0.18s ease, box-shadow 0.22s ease;
+
+    // Fix search: @layer components overrides Tailwind base [hidden] — force it.
+    &[hidden] {
+      display: none !important;
+    }
+
+    // Per-type hover: distinct border color + tinted bg + outer shadow.
+    &[data-type="file"]:hover {
+      background-color: rgb(29 78 216 / 0.04);
+      box-shadow:
+        inset 3px 0 0 theme('colors.primary'),
+        0 2px 12px rgb(29 78 216 / 0.10);
+    }
+
+    &[data-type="link"]:hover {
+      background-color: rgb(22 163 74 / 0.04);
+      box-shadow:
+        inset 3px 0 0 theme('colors.success'),
+        0 2px 12px rgb(22 163 74 / 0.10);
+    }
+
+    &[data-type="request"]:hover {
+      background-color: rgb(245 158 11 / 0.05);
+      box-shadow:
+        inset 3px 0 0 theme('colors.accent'),
+        0 2px 12px rgb(245 158 11 / 0.12);
+    }
+  }
+
+  .doc-type-icon {
+    @apply flex-shrink-0 flex items-center justify-center w-10 h-10 rounded-lg mt-0.5;
+
+    &--file {
+      @apply bg-primary/10 text-primary;
+    }
+
+    &--link {
+      @apply bg-success/10 text-success;
+    }
+
+    &--request {
+      @apply bg-accent/10 text-accent-dark;
+    }
+  }
+
+  // Body wrapper: column on mobile, row on desktop.
+  .doc-item-body {
+    @apply flex-1 min-w-0 flex flex-col gap-3;
+
+    @screen lg {
+      @apply flex-row items-start gap-4;
+    }
+  }
+
+  .doc-item-content {
+    @apply flex-1 min-w-0;
+  }
+
+  .doc-item-title {
+    @apply text-base font-semibold text-dark leading-snug mb-1;
+  }
+
+  .doc-item-summary {
+    @apply text-sm text-muted leading-relaxed mb-2;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .doc-item-tags {
+    @apply flex flex-wrap items-center gap-1.5 mt-1;
+  }
+
+  .doc-tags-label {
+    @apply inline-flex items-center gap-1 text-xs font-semibold text-muted uppercase tracking-wider mr-1 flex-shrink-0;
+  }
+
+  .doc-tag {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-muted no-underline;
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+
+    &:hover {
+      @apply bg-primary text-white shadow-sm;
+      transform: translateY(-1px);
+    }
+  }
+
+  // Action: full-width on mobile (button aligns left), auto-width on desktop.
+  .doc-item-action {
+    @apply flex-shrink-0;
+
+    @screen lg {
+      @apply mt-0.5;
+    }
+  }
+
+  .doc-item-btn {
+    @apply flex items-center justify-center gap-1.5 whitespace-nowrap;
+    min-width: 10.25rem;
+  }
+
+  .doc-empty-state {
+    @apply py-16 text-center text-muted text-sm;
+  }
+
+
+  // ── Request Access Modal ───────────────────────────────────────────────────────
+
+  .doc-modal {
+    @apply fixed inset-0 z-50 flex items-center justify-center p-4;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .doc-modal-backdrop {
+    @apply absolute inset-0 bg-dark/50;
+    backdrop-filter: blur(4px);
+  }
+
+  .doc-modal-panel {
+    @apply relative bg-white rounded-2xl shadow-2xl w-full max-w-lg;
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+    animation: modal-in 0.2s ease-out;
+  }
+
+  @keyframes modal-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px) scale(0.97);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .doc-modal-header {
+    @apply flex items-start gap-4 px-6 pt-6 pb-5 border-b border-gray-100;
+  }
+
+  .doc-modal-header-icon {
+    @apply flex-shrink-0 flex items-center justify-center w-10 h-10 rounded-xl bg-accent/10 text-accent-dark mt-0.5;
+  }
+
+  .doc-modal-title {
+    @apply text-lg font-semibold text-dark leading-snug;
+  }
+
+  .doc-modal-subtitle {
+    @apply text-sm text-muted mt-0.5;
+  }
+
+  .doc-modal-close {
+    @apply flex-shrink-0 ml-auto flex items-center justify-center w-8 h-8 rounded-lg text-muted hover:text-dark hover:bg-gray-100 transition-colors duration-150;
+  }
+
+  .doc-modal-form {
+    @apply flex flex-col gap-4 px-6 pt-5 pb-6;
+  }
+
+  .doc-modal-fields-row {
+    @apply grid grid-cols-2 gap-4;
+  }
+
+  .doc-modal-footer {
+    @apply flex items-center justify-end gap-3 pt-2;
+  }
+
+
+  // ── CPT featured-image banner (max-height 256 px) ─────────────────────────────
+  // Reusable across all custom post type single templates.
+
+  .cpt-banner {
+    @apply overflow-hidden;
+    max-height: 256px;
+
+    img {
+      @apply w-full object-cover object-center block;
+      height: 256px;
+    }
+  }
+
+
+  // ── Document Library — single post ────────────────────────────────────────────
+
+  .doc-single {
+    @apply py-12 lg:py-16;
+  }
+
+  .doc-single-inner {
+    @apply max-w-3xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .doc-single-meta {
+    @apply flex items-center flex-wrap gap-3 mb-5;
+  }
+
+  .doc-back-link {
+    @apply inline-flex items-center gap-1.5 text-sm text-muted no-underline hover:text-primary transition-colors duration-150;
+  }
+
+  .doc-type-badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold;
+
+    &--file {
+      @apply bg-primary/10 text-primary;
+    }
+
+    &--link {
+      @apply bg-success/10 text-success;
+    }
+
+    &--request {
+      @apply bg-accent/10 text-accent-dark;
+    }
+  }
+
+  .doc-single-title {
+    @apply text-3xl lg:text-4xl font-bold text-dark leading-tight mb-8;
+  }
+
+  .doc-single-content {
+    @apply mb-8 pb-8 border-b border-gray-100;
+  }
+
+  .doc-single-tags {
+    @apply flex items-center flex-wrap gap-2 mb-8;
+  }
+
+  .doc-action-card {
+    @apply flex items-start gap-4 p-5 sm:p-6 rounded-2xl border;
+    transition: box-shadow 0.2s ease;
+
+    &--file {
+      @apply bg-primary/5 border-primary/20;
+
+      &:hover {
+        box-shadow: 0 4px 20px rgb(29 78 216 / 0.10);
+      }
+    }
+
+    &--link {
+      @apply bg-success/5 border-success/20;
+
+      &:hover {
+        box-shadow: 0 4px 20px rgb(22 163 74 / 0.10);
+      }
+    }
+
+    &--request {
+      @apply bg-accent/5 border-accent/20;
+
+      &:hover {
+        box-shadow: 0 4px 20px rgb(245 158 11 / 0.10);
+      }
+    }
+  }
+
+  .doc-action-icon {
+    @apply flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-xl;
+
+    &--file {
+      @apply bg-primary/10 text-primary;
+    }
+
+    &--link {
+      @apply bg-success/10 text-success;
+    }
+
+    &--request {
+      @apply bg-accent/10 text-accent-dark;
+    }
+  }
+
+  .doc-action-info {
+    @apply flex-1 min-w-0;
+
+    h3 {
+      @apply text-base font-semibold text-dark mb-1;
+    }
+
+    p {
+      @apply text-sm text-muted leading-relaxed mb-4;
+    }
+  }
+
+
+  // ── Document Tag Archive ───────────────────────────────────────────────────────
+
+  .doc-archive-header {
+    @apply mb-8 pb-8 border-b border-gray-100;
+  }
+
+  .doc-archive-eyebrow {
+    @apply text-xs font-semibold text-muted uppercase tracking-widest mb-2;
+  }
+
+  .doc-archive-title {
+    @apply text-3xl lg:text-4xl font-bold text-dark leading-tight;
+  }
+
+  .doc-archive-count {
+    @apply text-sm text-muted mt-2;
+  }
+
+
+  // ── Single Project ───────────────────────────────────────────────────────────
+
+  .project-single {
+    @apply pb-10 pt-20 lg:pb-12;
+  }
+
+  .project-single-inner {
+    @apply max-w-3xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .project-meta-row {
+    @apply flex items-center flex-wrap gap-3 mb-3;
+  }
+
+  .project-back-link {
+    @apply inline-flex items-center gap-1.5 text-sm text-muted no-underline hover:text-primary transition-colors duration-150;
+  }
+
+  .project-status-badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold;
+
+    &--completed {
+      @apply bg-success/10 text-success;
+    }
+
+    &--ongoing {
+      @apply bg-primary/10 text-primary;
+    }
+
+    &--proposed {
+      @apply bg-warning/10 text-warning;
+    }
+  }
+
+  .project-single-title {
+    @apply text-3xl lg:text-4xl font-bold text-dark leading-tight mb-2;
+  }
+
+  .project-completion-date {
+    @apply inline-flex items-center gap-2 text-sm text-muted mb-6;
+  }
+
+  .project-completion-label {
+    @apply font-medium text-dark;
+  }
+
+  // Gallery carousel embedded within the single project body
+  .project-gallery-wrap {
+    @apply mb-6 rounded-2xl overflow-hidden;
+
+    // Cap image height so tall portrait shots don't dominate
+    .slide-frame {
+      min-height: 260px;
+      max-height: 480px;
+    }
+
+    .slide-media img {
+      max-height: 480px;
+    }
+
+    // When the zoom wrap is injected, make it fill the media cell
+    .slide-media .zoom-img-wrap--fill {
+      display: block;
+      width: 100%;
+      height: 100%;
+
+      img {
+        max-height: 480px;
+      }
+    }
+  }
+
+  .project-info-grid {
+    @apply grid grid-cols-2 mb-6 rounded-xl overflow-hidden;
+    background: theme('colors.success-light');
+    border: 1px solid rgba(22, 163, 74, 0.18);
+    box-shadow:
+      0 4px 16px rgba(22, 163, 74, 0.10),
+      0 1px 4px rgba(22, 163, 74, 0.07);
+  }
+
+  .project-info-item {
+    @apply flex flex-col gap-1 px-4 py-3;
+    border-right: 1px solid rgba(22, 163, 74, 0.12);
+    border-bottom: 1px solid rgba(22, 163, 74, 0.12);
+
+    &:nth-child(2n) {
+      border-right: none;
+    }
+
+    &:nth-last-child(-n+2),
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  .project-info-label {
+    @apply text-xs font-semibold uppercase tracking-wide;
+    color: theme('colors.success-dark');
+  }
+
+  .project-info-value {
+    @apply text-sm font-medium leading-snug;
+    color: theme('colors.dark');
+  }
+
+  .project-single-content {
+    @apply pt-6 border-t border-gray-100;
+  }
+
+  // ── Project Prev/Next nav ─────────────────────────────────────────────────────
+
+  .project-nav-wrap {
+    @apply border-t border-gray-100 py-8;
+  }
+
+  .project-nav {
+    @apply grid grid-cols-2 gap-4;
+  }
+
+  .project-nav-item {
+    @apply flex items-center gap-3 p-4 rounded-xl border border-gray-100 no-underline text-dark transition-all duration-150;
+
+    &:hover {
+      @apply border-primary/30 bg-primary/5;
+      box-shadow: 0 2px 12px rgb(29 78 216 / 0.08);
+    }
+
+    &--next {
+      @apply justify-end text-right;
+    }
+  }
+
+  .project-nav-arrow {
+    @apply flex-shrink-0 flex items-center justify-center w-9 h-9 rounded-full bg-gray-100 text-muted transition-colors duration-150;
+
+    .project-nav-item:hover & {
+      @apply bg-primary/10 text-primary;
+    }
+  }
+
+  .project-nav-text {
+    @apply flex flex-col min-w-0;
+
+    &--right {
+      @apply items-end;
+    }
+  }
+
+  .project-nav-label {
+    @apply text-xs text-muted uppercase tracking-wide font-medium;
+  }
+
+  .project-nav-title {
+    @apply text-sm font-semibold text-dark truncate max-w-[180px];
+  }
+
+  // ── See All Projects CTA ─────────────────────────────────────────────────────
+
+  .project-cta-section {
+    @apply bg-gray-50 border-t border-gray-100 py-12;
+  }
+
+  .project-cta-inner {
+    @apply flex flex-col sm:flex-row items-center justify-between gap-4;
+  }
+
+  .project-cta-text {
+    @apply text-lg font-semibold text-dark;
+  }
+
+  // ── Project Map View ─────────────────────────────────────────────────────────
+
+  // View-mode toggle tabs (List / Map)
+  .project-view-tabs {
+    @apply flex items-center gap-2 mb-6 p-1 bg-gray-100 rounded-xl w-fit;
+  }
+
+  .project-view-tab {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold text-muted cursor-pointer border-0 bg-transparent transition-all duration-200;
+
+    &.active {
+      @apply bg-white text-dark;
+      box-shadow: 0 1px 6px rgba(0, 0, 0, .10);
+    }
+
+    &:not(.active):hover {
+      @apply text-dark;
+    }
+  }
+
+  // Leaflet map container
+  .project-map-wrap {
+    @apply rounded-2xl overflow-hidden;
+    border: 1px solid theme('colors.gray.100');
+  }
+
+  .project-map-leaflet {
+    height: 360px;
+    width: 100%;
+
+    @media (min-width: 768px) {
+      height: 480px;
+    }
+
+    @media (min-width: 1024px) {
+      height: 560px;
+    }
+  }
+
+  // ── Stack layout: map above, list below — no tabs ─────────────────────────
+  .project-stack-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  // Taller map in stack mode — more context since list is visible below
+  .project-stack-map .project-map-leaflet {
+    height: 400px;
+
+    @media (min-width: 768px) {
+      height: 520px;
+    }
+
+    @media (min-width: 1024px) {
+      height: 600px;
+    }
+  }
+
+  .project-map-preview-note {
+    @apply text-xs text-muted text-center py-3 bg-gray-50;
+  }
+
+  // ── Hover tooltip (custom div positioned by JS) ───────────────────────────
+  .project-map-tooltip {
+    background: var(--color-primary); // warm taupe — on-brand, readable on both map styles
+    color: #fff;
+    border-radius: .5rem;
+    padding: .35rem .72rem;
+    font-size: .73rem;
+    font-weight: 600;
+    font-family: inherit;
+    white-space: nowrap;
+    letter-spacing: .01em;
+    line-height: 1.4;
+    box-shadow:
+      0 4px 16px rgba(77, 70, 55, 0.30), // warm-tinted shadow
+      0 1px 4px rgba(77, 70, 55, 0.18);
+    pointer-events: none;
+
+    // Arrow via ::after — only one border side coloured per direction
+    &::after {
+      content: '';
+      position: absolute;
+      border: 6px solid transparent;
+    }
+
+    &[data-dir='top']::after {
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border-top-color: var(--color-primary);
+    }
+
+    &[data-dir='bottom']::after {
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border-bottom-color: var(--color-primary);
+    }
+
+    &[data-dir='right']::after {
+      right: 100%;
+      top: 50%;
+      transform: translateY(-50%);
+      border-right-color: var(--color-primary);
+    }
+
+    &[data-dir='left']::after {
+      left: 100%;
+      top: 50%;
+      transform: translateY(-50%);
+      border-left-color: var(--color-primary);
+    }
+  }
+
+  // ── Layer switcher ─────────────────────────────────────────────────────────
+  .leaflet-control-layers {
+    border: none !important;
+    border-radius: .75rem !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, .12) !important;
+    overflow: hidden;
+
+    .leaflet-control-layers-toggle {
+      width: 36px !important;
+      height: 36px !important;
+      border-radius: .75rem;
+      background-size: 18px 18px;
+    }
+
+    .leaflet-control-layers-list {
+      padding: .5rem .75rem;
+      font-family: inherit;
+      font-size: .8rem;
+      min-width: 110px;
+    }
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      padding: .2rem 0;
+      cursor: pointer;
+      color: var(--color-dark);
+      font-weight: 500;
+      transition: color .15s ease;
+      white-space: nowrap;
+
+      &:hover {
+        color: var(--color-primary);
+      }
+    }
+
+    input[type='radio'] {
+      accent-color: var(--color-primary);
+    }
+  }
+
+  // Custom marker SVG — Leaflet sets no default styles on divIcon
+  .project-map-marker {
+    background: transparent;
+    border: none;
+    line-height: 1;
+
+    svg {
+      display: block;
+    }
+  }
+
+  // ── Popup card (mirrors post-card layout) ────────────────────────────────────
+  // Leaflet appends .map-popup-wrapper to its popup container; we style
+  // the inner .map-popup-card which we build in JS.
+
+  .map-popup-wrapper {
+
+    // Override Leaflet's default popup padding
+    .leaflet-popup-content-wrapper {
+      padding: 0;
+      border-radius: 1rem;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, .18);
+      border: 1px solid rgba(0, 0, 0, .06);
+    }
+
+    .leaflet-popup-content {
+      margin: 0;
+      width: auto !important;
+    }
+
+    .leaflet-popup-tip-container {
+      margin-top: -1px;
+    }
+
+    // ── Nice close button ───────────────────────────────────────────────────
+    .leaflet-popup-close-button {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+      color: var(--color-dark) !important;
+      font-size: 16px;
+      line-height: 1;
+      text-decoration: none !important;
+      transition: background .15s ease, color .15s ease, box-shadow .15s ease;
+      z-index: 10;
+
+      &:hover {
+        background: var(--color-primary);
+        color: #fff !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, .2);
+      }
+    }
+  }
+
+  .map-popup-card {
+    width: 280px;
+    font-family: inherit;
+  }
+
+  .map-popup-thumb-wrap {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 16 / 8;
+    background: theme('colors.gray.100');
+  }
+
+  .map-popup-thumb {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .3s ease;
+
+    .map-popup-thumb-wrap:hover & {
+      transform: scale(1.04);
+    }
+  }
+
+  .map-popup-body {
+    @apply p-4 flex flex-col gap-1.5;
+
+    // Badge must not stretch full-width in a flex-col container
+    .post-card-badge {
+      align-self: flex-start;
+    }
+  }
+
+  .map-popup-title {
+    @apply text-sm font-bold leading-snug;
+    margin: 0 !important;
+    color: var(--color-dark);
+
+    a {
+      color: var(--color-primary) !important;
+      text-decoration: none !important;
+      transition: color .15s ease;
+
+      &:hover {
+        color: var(--color-primary-dark) !important;
+      }
+    }
+  }
+
+  .map-popup-excerpt {
+    @apply text-xs leading-relaxed;
+    color: var(--color-muted);
+    margin: 0 !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .map-popup-btn {
+    // Ensure the <a> button is styled properly regardless of Leaflet resets
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: .375rem;
+    align-self: flex-start;
+    margin-top: .25rem;
+    padding: .375rem .875rem;
+    font-size: .75rem;
+    font-weight: 500;
+    line-height: 1.25;
+    border-radius: .375rem;
+    border: 1px solid transparent;
+    background-color: var(--color-primary) !important;
+    color: #fff !important;
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: background-color .15s ease, box-shadow .15s ease;
+
+    &:hover {
+      background-color: var(--color-primary-dark) !important;
+      color: #fff !important;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+    }
+  }
+
+
+  // ── Post Grid Block ──────────────────────────────────────────────────────────
+
+  .post-grid-heading {
+    @apply w-full sm:max-w-[65%] mb-8 lg:mb-10;
+  }
+
+  // ── Search bar ───────────────────────────────────────────────────────────────
+
+  .post-grid-search-bar {
+    @apply flex items-center gap-3 mb-8 flex-wrap sm:flex-nowrap;
+  }
+
+  .post-grid-search-field {
+    @apply relative flex-1;
+  }
+
+  .post-grid-search-icon {
+    @apply absolute left-3 top-1/2 -translate-y-1/2 text-muted pointer-events-none;
+  }
+
+  .post-grid-search-input {
+    @apply w-full pl-10;
+  }
+
+  .post-grid-search-status {
+    @apply text-sm text-muted mb-6 -mt-4;
+  }
+
+  .post-grid-load-more-wrap {
+    @apply mt-10 flex justify-center;
+
+    &[hidden] {
+      display: none !important;
+    }
+  }
+
+  .post-grid-load-more {
+    &.is-loading {
+      @apply opacity-60 cursor-wait;
+    }
+  }
+
+  // ── Post Card ────────────────────────────────────────────────────────────────
+
+  .post-card {
+    @apply flex flex-col bg-white rounded-2xl overflow-hidden border border-gray-100 transition-all duration-200;
+    box-shadow: 0 1px 4px rgb(0 0 0 / 0.06);
+
+    &:hover {
+      @apply border-primary/20;
+      box-shadow: 0 4px 20px rgb(0 0 0 / 0.10);
+      transform: translateY(-2px);
+    }
+  }
+
+  // ── Card media (thumbnail / logo) ─────────────────────────────────────────
+
+  .post-card-media {
+    @apply block overflow-hidden bg-gray-50 no-underline flex-shrink-0;
+    aspect-ratio: 16 / 9;
+  }
+
+  .post-card-img {
+    @apply w-full h-full object-cover transition-transform duration-300;
+
+    .post-card:hover & {
+      transform: scale(1.03);
+    }
+  }
+
+  // Logo fallback
+  .post-card-logo-wrap {
+    @apply w-full h-full flex items-center justify-center bg-gray-50 p-8;
+
+    &--empty {
+      @apply bg-gray-100;
+    }
+  }
+
+  .post-card-logo {
+    @apply max-h-16 max-w-full w-auto object-contain opacity-60;
+  }
+
+  // ── Card body ──────────────────────────────────────────────────────────────
+
+  .post-card-body {
+    @apply flex flex-col flex-1 p-5 sm:p-6;
+  }
+
+  .post-card-meta {
+    @apply flex items-center flex-wrap gap-2 mb-3;
+  }
+
+  .post-card-badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold;
+
+    &--completed {
+      @apply bg-success/20 text-success;
+    }
+
+    &--ongoing {
+      @apply bg-primary/20 text-primary;
+    }
+
+    &--proposed {
+      @apply bg-warning/20 text-warning;
+    }
+  }
+
+  .post-card-date {
+    @apply text-xs;
+  }
+
+  .post-card-title {
+    @apply text-base font-semibold text-dark leading-snug mb-2;
+
+    a {
+      @apply no-underline text-dark transition-colors duration-150;
+
+      &:hover {
+        @apply text-primary;
+      }
+    }
+  }
+
+  .post-card-excerpt {
+    @apply text-sm leading-relaxed flex-1 mb-0;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .post-card-footer {
+    @apply mt-4 pt-4 border-t border-gray-100;
+  }
+
+  .post-card-btn {
+    @apply inline-flex items-center gap-1.5;
+  }
+
+  // ── Programs Post Card override ─────────────────────────────────────────────
+  .post-card--program {
+    .post-card-title {
+      @apply text-lg lg:text-xl font-bold;
+    }
+
+    .post-card-excerpt {
+      @apply text-base text-muted leading-relaxed;
+      -webkit-line-clamp: 4;
+    }
+  }
+
+  // ── Contact block (form + info + map) ────────────────────────────────────────
+
+  .contact-heading {
+    @apply mb-10;
+  }
+
+  // Outer two-column grid: form (wider) | info+map (narrower)
+  // Mobile: single column, form first then info/map
+  .contact-wrap {
+    @apply grid grid-cols-1 gap-8;
+
+    @media (min-width: 1024px) {
+      grid-template-columns: 3fr 2fr;
+      gap: 3rem;
+    }
+  }
+
+  // ── Left column: form card ────────────────────────────────────────────────────
+
+  .contact-form-col {
+    @apply w-full;
+  }
+
+  .contact-form-intro {
+    @apply text-base leading-relaxed;
+  }
+
+  .contact-form {
+    @apply flex flex-col gap-6 h-full;
+    @apply bg-white rounded-2xl p-7;
+    box-shadow: 0 2px 4px rgb(0 0 0 / 0.06),
+      0 8px 24px rgb(0 0 0 / 0.10),
+      0 20px 56px rgb(0 0 0 / 0.08),
+      0 0 0 1px rgb(0 0 0 / 0.05);
+
+    @media (min-width: 640px) {
+      @apply p-10;
+    }
+  }
+
+  // Two-column row inside the form (first/last name, email/phone)
+  .contact-form-row {
+    @apply grid grid-cols-1 gap-5;
+
+    @media (min-width: 480px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .contact-form-field {
+    @apply flex flex-col gap-1;
+  }
+
+  .contact-form-required {
+    @apply text-danger ml-0.5;
+  }
+
+  .contact-form-message {
+    min-height: 8rem;
+    resize: vertical;
+  }
+
+  .contact-form-footer {
+    @apply flex items-center justify-between gap-4 flex-wrap pt-2 mt-auto;
+    border-top: 1px solid rgb(0 0 0 / 0.06);
+  }
+
+  .contact-form-note {
+    @apply text-sm text-muted;
+  }
+
+  .contact-form-submit {
+    @apply ml-auto;
+  }
+
+  // ── Form field errors & invalid state ────────────────────────────────────────
+
+  .cf-field-error {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--color-danger);
+    margin-top: 0.25rem;
+  }
+
+  .form-input.is-invalid {
+    border-color: var(--color-danger) !important;
+    outline-color: var(--color-danger);
+  }
+
+  // ── Result alert ─────────────────────────────────────────────────────────────
+
+  .cf-alert {
+    @apply flex items-start gap-3 rounded-xl px-4 py-3 text-sm font-medium;
+
+    &__icon {
+      @apply flex-shrink-0 mt-0.5;
+    }
+
+    &__text {
+      @apply leading-snug;
+    }
+  }
+
+  // ── Submit spinner ────────────────────────────────────────────────────────────
+
+  .cf-spinner {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    border: 2px solid currentColor;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: cf-spin 0.65s linear infinite;
+    vertical-align: -0.15em;
+  }
+
+  @keyframes cf-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  // ── Right column: info + map stacked ─────────────────────────────────────────
+
+  .contact-info-col {
+    @apply flex flex-col gap-6;
+  }
+
+  // Info items card
+  .contact-info-items {
+    @apply bg-white rounded-2xl p-7 flex flex-col gap-5;
+    box-shadow: 0 2px 4px rgb(0 0 0 / 0.06),
+      0 8px 24px rgb(0 0 0 / 0.10),
+      0 20px 56px rgb(0 0 0 / 0.08),
+      0 0 0 1px rgb(0 0 0 / 0.05);
+  }
+
+  .cinfo-item {
+    @apply flex items-start gap-4;
+  }
+
+  .cinfo-item-icon {
+    @apply flex-shrink-0 w-10 h-10 rounded-xl flex items-center justify-center;
+    background-color: color-mix(in srgb, var(--color-primary) 10%, transparent);
+    color: var(--color-primary);
+  }
+
+  .cinfo-item-body {
+    @apply flex flex-col gap-0.5 pt-1.5;
+  }
+
+  .cinfo-item-label {
+    @apply text-xs font-semibold uppercase tracking-wider text-muted;
+  }
+
+  .cinfo-item-value {
+    @apply text-dark font-medium leading-snug;
+  }
+
+  .cinfo-item-link {
+    @apply transition-colors duration-150;
+
+    &:hover {
+      color: var(--color-primary);
+    }
+  }
+
+  .cinfo-item-address {
+    @apply not-italic text-sm leading-relaxed;
+  }
+
+  // ── Card Grid + Team blocks ───────────────────────────────────────────────────
+
+  $card-shadow: 0 2px 4px rgb(0 0 0 / 0.06),
+    0 8px 24px rgb(0 0 0 / 0.10),
+    0 20px 56px rgb(0 0 0 / 0.08),
+    0 0 0 1px rgb(0 0 0 / 0.05);
+
+  $card-shadow-hover: 0 10px 20px rgb(0 0 0 / 0.1),
+    0 24px 64px rgb(0 0 0 / 0.18),
+    0 48px 96px rgb(0 0 0 / 0.12),
+    0 0 0 1px rgb(0 0 0 / 0.08);
+
+  .card-grid-heading,
+  .team-heading {
+    @apply mb-10;
+  }
+
+  // ── Grid row alignment (card-grid, team, content-grid) ───────────────────────
+  //
+  // When grid_align is 'center' or 'right', PHP switches the wrapper from CSS
+  // Grid (where justify-content has no effect on 1fr columns) to flex-wrap,
+  // so incomplete last rows align as chosen.
+  //
+  // PHP sets these CSS custom properties inline on the wrapper:
+  //   --cg-align     flex justify-content value  (center | flex-end | flex-start)
+  //   --cg-cols-sm   column count at ≥ 640 px    (default 2)
+  //   --cg-cols-lg   column count at ≥ 1024 px   (default 3)
+  //   --cg-gap       gap at mobile / sm           (e.g. 1.5rem)
+  //   --cg-gap-lg    gap at lg                    (e.g. 2rem)
+  //
+  // Flex-basis formula: 100% / N  −  (N−1)/N × gap
+
+  .card-grid--flex,
+  .content-grid--flex {
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: var(--cg-align, flex-start);
+
+    // Mobile: single column
+    >* {
+      flex: 0 0 100%;
+      max-width: 100%;
+    }
+
+    @media (min-width: 640px) {
+      >* {
+        flex-basis: calc(100% / var(--cg-cols-sm, 2) - (var(--cg-cols-sm, 2) - 1) / var(--cg-cols-sm, 2) * var(--cg-gap, 1.5rem));
+        max-width: calc(100% / var(--cg-cols-sm, 2) - (var(--cg-cols-sm, 2) - 1) / var(--cg-cols-sm, 2) * var(--cg-gap, 1.5rem));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      >* {
+        flex-basis: calc(100% / var(--cg-cols-lg, 3) - (var(--cg-cols-lg, 3) - 1) / var(--cg-cols-lg, 3) * var(--cg-gap-lg, 2rem));
+        max-width: calc(100% / var(--cg-cols-lg, 3) - (var(--cg-cols-lg, 3) - 1) / var(--cg-cols-lg, 3) * var(--cg-gap-lg, 2rem));
+      }
+    }
+  }
+
+  // ── Card item (shared by card-grid and team) ──────────────────────────────────
+
+  .card-item {
+    @apply flex flex-col bg-white rounded-2xl overflow-hidden;
+    box-shadow: $card-shadow;
+    // Spring easing (cubic-bezier back-out) gives a subtle overshoot bounce
+    transition:
+      transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1),
+      box-shadow 300ms ease;
+
+    &:hover {
+      transform: translateY(-10px);
+      // Layered shadow + inset top accent bar in primary colour
+      box-shadow:
+        inset 0 4px 0 color-mix(in srgb, var(--color-primary) 75%, transparent),
+        0 10px 20px rgb(0 0 0 / 0.12),
+        0 24px 64px rgb(0 0 0 / 0.20),
+        0 48px 96px rgb(0 0 0 / 0.14),
+        0 0 0 1px rgb(0 0 0 / 0.08);
+    }
+  }
+
+  // ── Image ratio modifier (applies before shape overrides below) ───────────────
+
+  // Default (square 1:1)
+  .card-item-media {
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  // Wide 16:9 — does not apply to circle shape (handled separately)
+  .card-grid--ratio-wide:not(.card-grid--circle) .card-item-media {
+    aspect-ratio: 16 / 9;
+  }
+
+  .card-item-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 400ms ease;
+
+    .card-item:hover & {
+      transform: scale(1.04);
+    }
+  }
+
+  // Shape modifier: curved — image floats inside the card with rounded corners
+  .card-grid--curved {
+    .card-item {
+      overflow: visible; // card stays rectangular, media gets its own radius
+    }
+
+    .card-item-media {
+      margin: 1rem 1rem 0;
+      width: calc(100% - 2rem);
+      border-radius: 0.875rem;
+      overflow: hidden;
+    }
+  }
+
+  // Shape modifier: circle — centred avatar inside the card
+  .card-grid--circle {
+    .card-item {
+      overflow: visible;
+    }
+
+    .card-item-media {
+      width: 7.5rem;
+      height: 7.5rem;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      margin: 1.75rem auto 0;
+      overflow: hidden;
+      flex-shrink: 0;
+      // Subtle ring
+      box-shadow: 0 0 0 3px #fff, 0 0 0 5px color-mix(in srgb, var(--color-primary) 20%, transparent);
+    }
+  }
+
+  // ── Card body ─────────────────────────────────────────────────────────────────
+
+  .card-item-body {
+    @apply flex flex-col flex-1 gap-3 p-6;
+  }
+
+  .card-item-title {
+    @apply text-xl font-bold text-dark leading-snug;
+  }
+
+  .card-item-subtitle {
+    @apply text-base font-semibold;
+    color: var(--color-primary);
+  }
+
+  .card-item-content {
+    @apply text-base text-muted leading-relaxed flex-1;
+  }
+
+  .card-item-footer {
+    // Push footer to the bottom of the flex card, then add breathing room above
+    @apply mt-auto pt-5 flex flex-wrap gap-2;
+  }
+
+  // Centre-align the button row when the card uses text-center
+  .card-item.text-center .card-item-footer {
+    justify-content: center;
+  }
+
+  .card-item-btn {
+    @apply inline-flex items-center gap-2;
+  }
+
+  // ── Team-specific styles ──────────────────────────────────────────────────────
+
+  .team-member-role {
+    color: var(--color-primary);
+    @apply font-semibold;
+    // Pull role closer to name — gap-3 (0.75rem) minus this = effective gap.
+    margin-top: -0.5rem;
+  }
+
+  .team-social-links {
+    @apply flex flex-wrap gap-2 border-none pt-0 mt-auto;
+    border-top: none;
+  }
+
+  .team-social-btn {
+    @apply w-8 h-8 rounded-lg flex items-center justify-center transition-colors duration-150;
+    color: var(--color-muted);
+    background-color: color-mix(in srgb, var(--color-muted) 10%, transparent);
+
+    svg {
+      width: 1rem;
+      height: 1rem;
+      flex-shrink: 0;
+    }
+
+    &:hover {
+      color: var(--color-primary);
+      background-color: color-mix(in srgb, var(--color-primary) 12%, transparent);
+    }
+  }
+
+  // ── Map card — below info items
+  .contact-map {
+    @apply rounded-2xl overflow-hidden flex-1;
+    min-height: 240px;
+    box-shadow: 0 2px 4px rgb(0 0 0 / 0.06),
+      0 8px 24px rgb(0 0 0 / 0.10),
+      0 20px 56px rgb(0 0 0 / 0.08),
+      0 0 0 1px rgb(0 0 0 / 0.05);
+
+    iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 240px;
+      border: 0;
+    }
+
+    &--placeholder {
+      @apply flex flex-col items-center justify-center gap-3 text-muted text-sm text-center p-8 bg-light;
+    }
+  }
+
+
+  // ── Shared colour theming (icon, badge, card icon) ───────────────────────────
+  // CSS custom properties driven by [data-empower-color] attribute.
+
+  [data-empower-color="primary"] {
+    --empower-ic-bg: color-mix(in srgb, var(--color-primary) 12%, white);
+    --empower-ic-fg: var(--color-primary);
+  }
+
+  [data-empower-color="accent"] {
+    --empower-ic-bg: color-mix(in srgb, var(--color-accent) 18%, white);
+    --empower-ic-fg: var(--color-accent-dark);
+  }
+
+  [data-empower-color="success"] {
+    --empower-ic-bg: color-mix(in srgb, var(--color-success) 12%, white);
+    --empower-ic-fg: var(--color-success);
+  }
+
+  [data-empower-color="info"] {
+    --empower-ic-bg: color-mix(in srgb, var(--color-info) 12%, white);
+    --empower-ic-fg: var(--color-info);
+  }
+
+  [data-empower-color="warning"] {
+    --empower-ic-bg: color-mix(in srgb, var(--color-warning) 18%, white);
+    --empower-ic-fg: var(--color-accent-dark);
+  }
+
+  [data-empower-color="danger"] {
+    --empower-ic-bg: color-mix(in srgb, var(--color-danger) 12%, white);
+    --empower-ic-fg: var(--color-danger);
+  }
+
+  [data-empower-color="dark"] {
+    --empower-ic-bg: var(--color-dark);
+    --empower-ic-fg: white;
+  }
+
+  [data-empower-color="muted"] {
+    --empower-ic-bg: color-mix(in srgb, var(--color-muted) 12%, white);
+    --empower-ic-fg: var(--color-muted);
+  }
+
+  // Override icon colours inside dark cards so they're always visible
+  [data-card-color="dark"][data-empower-color],
+  [data-card-color="dark"] [data-empower-color] {
+    --empower-ic-bg: rgba(255, 255, 255, 0.15);
+    --empower-ic-fg: white;
+  }
+
+  // ── Icon block ────────────────────────────────────────────────────────────────
+
+  .empower-icon-block {
+    display: flex;
+
+    &--center {
+      justify-content: center;
+    }
+
+    &--right {
+      justify-content: flex-end;
+    }
+  }
+
+  .empower-icon-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background-color: var(--empower-ic-bg, color-mix(in srgb, var(--color-primary) 12%, white));
+    color: var(--empower-ic-fg, var(--color-primary));
+
+    &--sm {
+      width: 2.5rem;
+      height: 2.5rem;
+    }
+
+    &--md {
+      width: 3.5rem;
+      height: 3.5rem;
+    }
+
+    &--lg {
+      width: 5rem;
+      height: 5rem;
+    }
+
+    &--circle {
+      border-radius: 50%;
+    }
+
+    &--rounded {
+      border-radius: 0.875rem;
+    }
+
+    &--square {
+      border-radius: 0;
+    }
+  }
+
+  // ── Divider block ─────────────────────────────────────────────────────────────
+
+  .empower-divider {
+    display: inline-block;
+    vertical-align: top;
+    border: 0;
+    background-color: var(--color-muted); // default
+
+    &--primary {
+      background-color: var(--color-primary);
+    }
+
+    &--accent {
+      background-color: var(--color-accent);
+    }
+
+    &--success {
+      background-color: var(--color-success);
+    }
+
+    &--info {
+      background-color: var(--color-info);
+    }
+
+    &--warning {
+      background-color: var(--color-warning);
+    }
+
+    &--danger {
+      background-color: var(--color-danger);
+    }
+
+    &--dark {
+      background-color: var(--color-dark);
+    }
+
+    &--muted {
+      background-color: var(--color-muted);
+    }
+
+    &--light {
+      background-color: var(--color-secondary);
+    }
+
+    &--white {
+      background-color: #ffffff;
+    }
+  }
+
+  // ── Badge block ───────────────────────────────────────────────────────────────
+
+  .empower-badge-wrap {
+    display: flex;
+
+    &--center {
+      justify-content: center;
+    }
+
+    &--right {
+      justify-content: flex-end;
+    }
+  }
+
+  .empower-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-weight: 600;
+    line-height: 1;
+    background-color: var(--empower-ic-bg, color-mix(in srgb, var(--color-primary) 12%, white));
+    color: var(--empower-ic-fg, var(--color-primary));
+
+    // Sizes
+    &--sm {
+      font-size: 0.6875rem;
+      padding: 0.25rem 0.625rem;
+    }
+
+    &--md {
+      font-size: 0.8125rem;
+      padding: 0.375rem 0.875rem;
+    }
+
+    &--lg {
+      font-size: 0.9375rem;
+      padding: 0.5rem 1.125rem;
+    }
+
+    // Shapes
+    &--pill {
+      border-radius: 9999px;
+    }
+
+    &--rounded {
+      border-radius: 0.5rem;
+    }
+
+    &--square {
+      border-radius: 0;
+    }
+  }
+
+  // ── Icon Cards block ──────────────────────────────────────────────────────────
+
+  .icards-heading {
+    @apply mb-10;
+  }
+
+  // CSS Grid layout (default — left-aligned rows)
+  .icards-grid--css {
+    display: grid;
+    grid-template-columns: repeat(var(--ic-cols-sm, 2), 1fr);
+    gap: var(--ic-gap, 1.5rem);
+
+    @media (min-width: 1024px) {
+      grid-template-columns: repeat(var(--ic-cols-lg, 3), 1fr);
+      gap: var(--ic-gap-lg, 2rem);
+    }
+
+    >.icards-card {
+      max-width: var(--ic-card-max, none);
+    }
+  }
+
+  // Flex layout (centre/right row alignment for incomplete rows)
+  .icards-grid--flex {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: var(--ic-align, flex-start);
+    gap: var(--ic-gap, 1.5rem);
+
+    >.icards-card {
+      flex: 0 0 100%;
+      max-width: 100%;
+
+      @media (min-width: 640px) {
+        flex-basis: var(--ic-max-sm, calc(100% / var(--ic-cols-sm, 2) - (var(--ic-cols-sm, 2) - 1) / var(--ic-cols-sm, 2) * var(--ic-gap, 1.5rem)));
+        max-width: var(--ic-max-sm, calc(100% / var(--ic-cols-sm, 2) - (var(--ic-cols-sm, 2) - 1) / var(--ic-cols-sm, 2) * var(--ic-gap, 1.5rem)));
+      }
+
+      @media (min-width: 1024px) {
+        gap: var(--ic-gap-lg, 2rem);
+        flex-basis: var(--ic-max-lg, calc(100% / var(--ic-cols-lg, 3) - (var(--ic-cols-lg, 3) - 1) / var(--ic-cols-lg, 3) * var(--ic-gap-lg, 2rem)));
+        max-width: var(--ic-max-lg, calc(100% / var(--ic-cols-lg, 3) - (var(--ic-cols-lg, 3) - 1) / var(--ic-cols-lg, 3) * var(--ic-gap-lg, 2rem)));
+      }
+    }
+  }
+
+  // Card styling
+  .icards-card {
+    @apply flex flex-col rounded-2xl p-6;
+    background-color: var(--card-bg, white);
+    color: var(--card-fg, var(--color-dark));
+    transition:
+      transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1),
+      box-shadow 300ms ease;
+
+    &:hover {
+      transform: translateY(-8px);
+      box-shadow:
+        0 12px 24px rgb(0 0 0 / 0.12),
+        0 24px 64px rgb(0 0 0 / 0.22),
+        0 48px 100px rgb(0 0 0 / 0.14),
+        0 0 0 1px color-mix(in srgb, var(--color-primary) 32%, transparent);
+
+      .icards-card-icon {
+        transform: scale(1.15) translateY(-2px);
+      }
+    }
+
+    &[data-card-color="white"] {
+      --card-bg: white;
+      --card-fg: var(--color-dark);
+      box-shadow: 0 1px 3px rgb(0 0 0/0.08), 0 4px 12px rgb(0 0 0/0.06), 0 0 0 1px rgb(0 0 0/0.04);
+    }
+
+    &[data-card-color="light"] {
+      --card-bg: var(--color-light);
+      --card-fg: var(--color-dark);
+    }
+
+    &[data-card-color="primary"] {
+      --card-bg: color-mix(in srgb, var(--color-primary) 8%, white);
+      --card-fg: var(--color-dark);
+    }
+
+    &[data-card-color="accent"] {
+      --card-bg: color-mix(in srgb, var(--color-accent) 12%, white);
+      --card-fg: var(--color-dark);
+    }
+
+    &[data-card-color="success"] {
+      --card-bg: color-mix(in srgb, var(--color-success) 8%, white);
+      --card-fg: var(--color-dark);
+    }
+
+    &[data-card-color="info"] {
+      --card-bg: color-mix(in srgb, var(--color-info) 8%, white);
+      --card-fg: var(--color-dark);
+    }
+
+    &[data-card-color="warning"] {
+      --card-bg: color-mix(in srgb, var(--color-warning) 12%, white);
+      --card-fg: var(--color-dark);
+    }
+
+    &[data-card-color="danger"] {
+      --card-bg: color-mix(in srgb, var(--color-danger) 8%, white);
+      --card-fg: var(--color-dark);
+    }
+
+    &[data-card-color="dark"] {
+      --card-bg: var(--color-dark);
+      --card-fg: white;
+    }
+  }
+
+  .icards-card--icon-center .icards-card-icon {
+    align-self: center;
+  }
+
+  .icards-card-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.75rem;
+    flex-shrink: 0;
+    margin-bottom: 1rem;
+    background-color: var(--empower-ic-bg, color-mix(in srgb, var(--color-primary) 12%, white));
+    color: var(--empower-ic-fg, var(--color-primary));
+    transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .icards-card-body {
+    @apply flex flex-col flex-1;
+    gap: 0.5rem;
+  }
+
+  .icards-card-image {
+    img {
+      height: auto;
+      display: block;
+      border-radius: 0.5rem;
+      object-fit: cover;
+    }
+  }
+
+  .icards-card-title {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: inherit;
+  }
+
+  .icards-card-content {
+    @apply text-sm leading-relaxed;
+    opacity: 0.8;
+    color: inherit;
+    flex: 1;
+  }
+
+  .icards-card-link {
+    @apply inline-flex items-center gap-1.5 text-sm font-semibold mt-2;
+    color: var(--empower-ic-fg, var(--color-primary));
+
+    &:hover {
+      gap: 0.5rem;
+      text-decoration: underline;
+    }
+  }
+
+  [data-card-color="dark"] .icards-card-link {
+    color: white;
+    opacity: 0.85;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+
+}
+
+
+// ── Video Block ───────────────────────────────────────────────────────────────
+
+@layer components {
+
+  // ── Bottom layout (poster centred below heading) ──────────────────────────
+  .video-poster-wrap--bottom {
+    @apply flex justify-center;
+  }
+
+  // ── Side layout (left / right) ────────────────────────────────────────────
+  .video-layout {
+    @apply flex flex-col gap-10;
+
+    @media (min-width: 768px) {
+      @apply flex-row items-center gap-12;
+
+      .video-side-content,
+      .video-poster-col {
+        flex: 1 1 0;
+        min-width: 0;
+      }
+    }
+
+    &--right {
+      @media (min-width: 768px) {
+        flex-direction: row;
+      }
+    }
+  }
+
+  // ── Poster width variants (bottom mode) ───────────────────────────────────
+  .video-poster {
+    @apply w-full;
+
+    &--default {
+      @media (min-width: 640px) {
+        max-width: 70%;
+        margin-inline: auto;
+      }
+    }
+
+    &--half {
+      @media (min-width: 640px) {
+        max-width: 50%;
+        margin-inline: auto;
+      }
+    }
+
+    &--full {
+      max-width: 100%;
+    }
+  }
+
+  // ── Play button (poster card) ─────────────────────────────────────────────
+  .empower-video-play-btn {
+    @apply relative block w-full cursor-pointer border-0 bg-transparent p-0;
+    border-radius: 1rem;
+    overflow: hidden;
+    outline: none;
+
+    &:focus-visible {
+      box-shadow: 0 0 0 3px var(--color-primary);
+    }
+
+    .video-poster-img {
+      @apply block w-full object-cover;
+      aspect-ratio: 16 / 9;
+      border-radius: 1rem;
+      transition: transform 500ms cubic-bezier(0.34, 1.1, 0.64, 1), filter 400ms ease;
+      filter: brightness(0.92);
+    }
+
+    .video-poster-placeholder {
+      @apply w-full bg-gray-200;
+      aspect-ratio: 16 / 9;
+      border-radius: 1rem;
+    }
+
+    // Play icon overlay
+    .video-play-icon {
+      @apply absolute inset-0 flex items-center justify-center;
+      pointer-events: none;
+
+      svg {
+        width: 80px;
+        height: 80px;
+        filter: drop-shadow(0 4px 24px rgba(0, 0, 0, 0.4));
+        transition: transform 350ms cubic-bezier(0.34, 1.56, 0.64, 1),
+          filter 300ms ease;
+
+        .video-play-circle {
+          fill: var(--color-primary);
+          opacity: 0.92;
+          transition: opacity 300ms ease;
+        }
+      }
+    }
+
+    .video-play-label {
+      @apply absolute bottom-0 left-0 right-0 py-3 text-center text-sm font-semibold text-white;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.55) 0%, transparent 100%);
+      letter-spacing: 0.03em;
+    }
+
+    // Hover animations
+    &:hover {
+      .video-poster-img {
+        transform: scale(1.03);
+        filter: brightness(0.82);
+      }
+
+      .video-play-icon svg {
+        transform: scale(1.12);
+        filter: drop-shadow(0 8px 32px rgba(0, 0, 0, 0.5));
+
+        .video-play-circle {
+          opacity: 1;
+        }
+      }
+    }
+  }
+
+  // ── Zoom image overlay (applied to .zoom-img and gallery slides) ─────────
+
+  .zoom-img-wrap {
+    position: relative;
+    display: inline-block;
+    cursor: zoom-in;
+    overflow: hidden;
+    vertical-align: top;
+
+    img {
+      display: block;
+      transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .zoom-img-icon {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0);
+      transition: background 0.28s ease, opacity 0.28s ease;
+      pointer-events: none;
+      opacity: 0;
+
+      svg {
+        color: #fff;
+        width: 2.75rem;
+        height: 2.75rem;
+        filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5));
+        transform: scale(0.75);
+        transition: transform 0.28s cubic-bezier(0.34, 1.4, 0.64, 1);
+      }
+    }
+
+    &:hover {
+      img {
+        transform: scale(1.05);
+      }
+
+      .zoom-img-icon {
+        background: rgba(0, 0, 0, 0.40);
+        opacity: 1;
+
+        svg {
+          transform: scale(1);
+        }
+      }
+    }
+
+    // Gallery variant — fills its parent cell completely
+    &--fill {
+      display: block;
+      width: 100%;
+      height: 100%;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+      }
+    }
+  }
+
+  // ── Image Lightbox ────────────────────────────────────────────────────────
+
+  .empower-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+
+    &:not([hidden]) {
+      display: flex;
+    }
+
+    &__backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.90);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      animation: lbFadeIn 220ms ease forwards;
+    }
+
+    &__close {
+      position: fixed;
+      top: 1.25rem;
+      right: 1.25rem;
+      z-index: 10;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fff;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.18s ease;
+      animation: lbFadeIn 260ms ease forwards;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.28);
+        transform: scale(1.1);
+      }
+
+      &:focus-visible {
+        outline: 2px solid rgba(255, 255, 255, 0.7);
+        outline-offset: 2px;
+      }
+    }
+
+    &__nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 3rem;
+      height: 3rem;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #fff;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.18s ease;
+      animation: lbFadeIn 280ms ease forwards;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.26);
+      }
+
+      &[hidden] {
+        display: none;
+      }
+
+      @media (max-width: 480px) {
+        width: 2.25rem;
+        height: 2.25rem;
+      }
+    }
+
+    &__prev {
+      left: 1rem;
+    }
+
+    &__next {
+      right: 1rem;
+    }
+
+    &__stage {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: calc(100vw - 8rem);
+      max-height: calc(100vh - 6rem);
+      animation: lbSlideUp 320ms cubic-bezier(0.34, 1.1, 0.64, 1) forwards;
+
+      @media (max-width: 640px) {
+        max-width: calc(100vw - 2rem);
+        max-height: calc(100vh - 5rem);
+      }
+    }
+
+    &__img {
+      display: block;
+      max-width: 100%;
+      max-height: calc(100vh - 6rem);
+      object-fit: contain;
+      border-radius: 0.75rem;
+      box-shadow:
+        0 32px 96px rgba(0, 0, 0, 0.65),
+        0 4px 20px rgba(0, 0, 0, 0.40);
+      user-select: none;
+
+      @media (max-width: 640px) {
+        max-height: calc(100vh - 5rem);
+      }
+    }
+
+    &__footer {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      animation: lbFadeIn 300ms ease forwards;
+    }
+
+    &__caption {
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 0.82rem;
+      text-align: center;
+      max-width: 32rem;
+      line-height: 1.4;
+
+      &[hidden] {
+        display: none;
+      }
+    }
+
+    &__counter {
+      color: rgba(255, 255, 255, 0.55);
+      font-size: 0.78rem;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      padding: 0.2rem 0.6rem;
+
+      &[hidden] {
+        display: none;
+      }
+    }
+  }
+
+  @keyframes lbFadeIn {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes lbSlideUp {
+    from {
+      opacity: 0;
+      transform: scale(.94) translateY(10px);
+    }
+
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  // ── Video Modal ───────────────────────────────────────────────────────────
+  // Default: hidden. Only flex when [hidden] is removed.
+  .empower-video-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+
+    @media (min-width: 768px) {
+      padding: 2rem;
+    }
+
+    &:not([hidden]) {
+      display: flex;
+    }
+
+    &__backdrop {
+      position: absolute;
+      inset: 0;
+      cursor: pointer;
+      background-color: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      animation: vmFadeIn 220ms ease forwards;
+    }
+
+    // Inner: position relative so close button can be absolute inside it
+    &__inner {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: min(92vw, 1300px);
+      animation: vmSlideUp 300ms cubic-bezier(0.34, 1.15, 0.64, 1) forwards;
+    }
+
+    // Close button: top-right corner of __inner, sits ABOVE the frame-wrap in DOM
+    // order so it never overlaps the iframe element itself
+    &__close {
+      position: absolute;
+      top: -3rem;
+      right: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 9999px;
+      background-color: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+      transition: background-color 180ms ease, transform 180ms ease;
+      z-index: 20;
+
+      &:hover {
+        background-color: rgba(255, 255, 255, 0.3);
+        transform: scale(1.1);
+      }
+
+      &:focus-visible {
+        outline: 2px solid rgba(255, 255, 255, 0.8);
+        outline-offset: 2px;
+      }
+    }
+
+    &__frame-wrap {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background: #000;
+      aspect-ratio: 16 / 9;
+      border-radius: 1rem;
+      box-shadow: 0 48px 120px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.07);
+    }
+
+    &__iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+  }
+
+  // ── Section heading spacing above video ────────────────────────────────────
+  .video-heading {
+    // spacing already handled by pb-8 lg:pb-10 class in template
+  }
+}
+
+// ── Floating audio player ─────────────────────────────────────────────────────
+.empower-floating-player {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 9000;
+  transform: translateY(100%);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+
+  &.is-visible {
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+}
+
+.empower-fp-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  max-width: 700px;
+  margin: 0 auto 1rem;
+  padding: 0.75rem 1rem;
+  background: #1a1a1a;
+  color: #fff;
+  border-radius: 0.75rem;
+  box-shadow: 0 -2px 24px rgba(0, 0, 0, 0.22);
+
+  @media (max-width: 639px) {
+    margin: 0;
+    border-radius: 0;
+    box-shadow: 0 -2px 16px rgba(0, 0, 0, 0.3);
+  }
+}
+
+.empower-fp-play,
+.empower-fp-close {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: 0.375rem;
+  transition: opacity 0.15s ease;
+
+  &:hover {
+    opacity: 0.7;
+  }
+
+  &:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.5);
+    outline-offset: 2px;
+  }
+}
+
+.empower-fp-play {
+  width: 2.25rem;
+  height: 2.25rem;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.2);
+    opacity: 1;
+  }
+}
+
+.empower-fp-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.empower-fp-title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-transform: capitalize;
+  opacity: 0.9;
+}
+
+.empower-fp-track {
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+}
+
+.empower-fp-fill {
+  height: 100%;
+  width: 0%;
+  background-color: var(--color-primary);
+}
+
+  // ── Archive ────────────────────────────────────────────────────────────────
+
+  .archive-header {
+    @apply py-12 lg:py-16 border-b;
+    border-color: var(--color-border, #e5e7eb);
+    background-color: var(--color-light, #f8fafc);
+  }
+
+  .archive-title {
+    @apply text-3xl lg:text-4xl font-bold mb-3;
+    color: inherit;
+  }
+
+  .archive-description {
+    @apply text-base opacity-75 max-w-2xl;
+  }
+
+  .archive-body {
+    @apply py-12 lg:py-16;
+  }
+
+  .archive-grid {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8;
+  }
+
+  .archive-pagination {
+    @apply flex justify-center mt-12;
+
+    .nav-links {
+      @apply flex items-center flex-wrap gap-2;
+    }
+
+    .page-numbers {
+      @apply inline-flex items-center justify-center w-10 h-10 rounded-lg text-sm font-medium border transition-colors duration-150;
+      border-color: var(--color-border, #e5e7eb);
+      color: inherit;
+
+      &.current {
+        background-color: var(--color-primary);
+        border-color: var(--color-primary);
+        color: white;
+      }
+
+      &:not(.current):hover {
+        border-color: var(--color-primary);
+        color: var(--color-primary);
+      }
+
+      &.dots {
+        border: none;
+      }
+
+      svg {
+        pointer-events: none;
+      }
+    }
+  }
+
+  .archive-empty {
+    @apply flex flex-col items-center text-center gap-4 py-12;
+
+    svg {
+      opacity: 0.3;
+    }
+
+    h2 {
+      @apply text-2xl font-bold;
+    }
+
+    p {
+      @apply text-base opacity-65 max-w-sm;
+    }
+  }
+
+  // ── Post card ─────────────────────────────────────────────────────────────
+
+  .post-card {
+    @apply flex flex-col rounded-2xl overflow-hidden border bg-white transition-shadow duration-200;
+    border-color: var(--color-border, #e5e7eb);
+
+    &:hover {
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+      transform: translateY(-4px);
+    }
+
+    .post-card-thumb {
+      @apply block overflow-hidden;
+      aspect-ratio: 16 / 9;
+
+      .post-card-img {
+        @apply w-full h-full object-cover transition-transform duration-500;
+      }
+
+      &:hover .post-card-img {
+        transform: scale(1.04);
+      }
+    }
+
+    .post-card-body {
+      @apply flex flex-col flex-1 p-6 gap-3;
+    }
+
+    .post-card-cats {
+      @apply flex flex-wrap gap-1.5;
+    }
+
+    .post-card-title {
+      @apply text-lg font-bold leading-snug;
+
+      a {
+        color: inherit;
+        transition: color 150ms ease;
+
+        &:hover {
+          color: var(--color-primary);
+        }
+      }
+    }
+
+    .post-card-meta {
+      @apply flex flex-wrap items-center gap-1.5 text-xs;
+    }
+
+    .post-card-excerpt {
+      @apply text-sm leading-relaxed flex-1;
+    }
+
+    .post-card-readmore {
+      @apply inline-flex items-center gap-1.5 text-sm font-semibold mt-1;
+      color: var(--color-primary);
+      transition: gap 200ms ease;
+
+      &:hover {
+        gap: 0.5rem;
+      }
+    }
+
+    &--program {
+      .post-card-media {
+        aspect-ratio: 16 / 9;
+        @apply bg-dark-light/50;
+      }
+
+      .post-card-title {
+        @apply text-2xl font-black mb-1; // Larger size and reduced margin-bottom
+        background: linear-gradient(to right, var(--color-primary), color-mix(in srgb, var(--color-primary) 60%, var(--color-accent)));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        letter-spacing: -0.01em;
+      }
+
+      .post-card-excerpt {
+        @apply text-base opacity-90 leading-relaxed;
+        margin-top: 0; // Ensures minimal gap from title
+      }
+
+      .post-card-footer {
+        @apply hidden; // No CTA for programs per requirement
+      }
+    }
+  }
+
+
+
+// ── 404 Page ──────────────────────────────────────────────────────────────────
+
+@layer components {
+
+  .error-404-wrap {
+    @apply flex items-center justify-center;
+    min-height: calc(100vh - 80px);
+    padding: 4rem 1rem;
+  }
+
+  .error-404-inner {
+    @apply flex flex-col items-center text-center;
+    max-width: 520px;
+  }
+
+  .error-404-code {
+    font-size: clamp(7rem, 20vw, 12rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    background: linear-gradient(135deg,
+        var(--color-primary) 0%,
+        color-mix(in srgb, var(--color-primary) 40%, var(--color-accent)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    opacity: 0.18;
+    margin-bottom: -2.5rem;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .error-404-icon {
+    @apply flex items-center justify-center w-20 h-20 rounded-2xl mb-6;
+    background-color: color-mix(in srgb, var(--color-primary) 10%, transparent);
+    color: var(--color-primary);
+  }
+
+  .error-404-title {
+    @apply text-3xl lg:text-4xl font-bold mb-4;
+  }
+
+  .error-404-desc {
+    @apply text-base leading-relaxed mb-8;
+    opacity: 0.65;
+    max-width: 400px;
+  }
+
+  .error-404-actions {
+    @apply flex flex-wrap items-center justify-center gap-3;
+  }
+}
+
+
+// ── Classic page content (page.php non-block fallback) ────────────────────────
+
+@layer components {
+
+  .page-content-wrap {
+    @apply py-14 lg:py-20;
+  }
+
+  .page-content-title {
+    @apply text-3xl lg:text-4xl font-bold mb-8 pb-6 border-b;
+    border-color: var(--color-border, #e5e7eb);
+  }
+
+  .page-content {
+    max-width: 72ch; // comfortable prose line-length
+  }
+}
+
+
+/* ── Testimonial Slider ─────────────────────────────────────────────────── */
+
+.testimonial-slider {
+  position: relative;
+  overflow: visible; // Allow arrows to stick out
+
+  .empower-carousel {
+    overflow: visible !important; // Splide root often clips
+  }
+
+  .splide__track {
+    padding: 1rem 0 2rem;
+  }
+
+  .splide__list {
+    @apply flex items-stretch;
+  }
+
+  .testimonial-card {
+    height: 100%;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+
+    &:hover {
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.14);
+      transform: translateY(-8px);
+    }
+  }
+
+  .testimonial-quote-icon {
+    color: var(--color-primary);
+    opacity: 0.15;
+  }
+
+  .testimonial-body {
+    @apply text-base lg:text-lg font-medium text-dark leading-relaxed italic;
+
+    p {
+      margin: 0;
+
+      &::before {
+        content: '“';
+        font-family: serif;
+        font-size: 1.5em;
+        vertical-align: -0.2em;
+        line-height: 0;
+        margin-right: 0.1em;
+      }
+
+      &::after {
+        content: '”';
+        font-family: serif;
+        font-size: 1.5em;
+        vertical-align: -0.2em;
+        line-height: 0;
+        margin-left: 0.1em;
+      }
+    }
+  }
+
+  .testimonial-avatar {
+    @apply border-0 shadow-sm ring-4 ring-primary/5;
+    background-color: var(--color-dark-light);
+  }
+
+  // Navigation Inherits from .empower-carousel
+}
