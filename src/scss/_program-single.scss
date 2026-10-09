@@ -1,0 +1,348 @@
+// ──────────────────────────────────────────────────────────────────────────────
+// Single Program page
+//
+// Styling for single-programs.php — hero, content and the registration section.
+// Reuses the org-* design language (CSS vars var(--org-*) / var(--color-*)).
+// The registration form itself reuses .org-form-container / .org-form-* styles.
+// ──────────────────────────────────────────────────────────────────────────────
+
+.program-single {
+
+  // ── Hero ──────────────────────────────────────────────────────────────────
+  .program-hero {
+    padding: 6rem 0 4rem;
+    background: linear-gradient(135deg,
+      color-mix(in srgb, var(--org-primary) 6%, white) 0%,
+      color-mix(in srgb, var(--org-secondary) 8%, white) 100%);
+  }
+
+  .program-hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: center;
+
+    @media (min-width: 900px) {
+      .program-hero--has-image & {
+        grid-template-columns: 1.1fr 0.9fr;
+      }
+    }
+  }
+
+  // Centre the hero content (tag, title, week highlight, CTA).
+  .program-hero-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  // "All Programs" back link.
+  .program-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--org-primary);
+    text-decoration: none;
+
+    svg { width: 1rem; height: 1rem; }
+
+    &:hover,
+    &:focus-visible { text-decoration: underline; }
+  }
+
+  // The hero tag reuses `.org-tag`, but that pill style is scoped to campaign
+  // cards only — so style the hero variant explicitly.
+  .program-hero-tag {
+    display: inline-flex;
+    align-items: center;
+    align-self: center;
+    margin-bottom: 1.25rem;
+    padding: 0.35rem 0.9rem;
+    background: color-mix(in srgb, var(--org-primary) 10%, transparent);
+    color: var(--org-primary);
+    border: 1px solid color-mix(in srgb, var(--org-primary) 20%, transparent);
+    border-radius: 9999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .program-hero-title {
+    margin: 0 0 1rem;
+    color: var(--org-dark);
+  }
+
+  .program-hero-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 1.75rem;
+    font-weight: 600;
+    color: var(--org-primary);
+
+    svg {
+      width: 1.1rem;
+      height: 1.1rem;
+    }
+  }
+
+  .program-hero-cta {
+    margin: 1.75rem 0 0;
+
+    .org-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+  }
+
+  .program-hero-media {
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-height: 420px;
+      object-fit: cover;
+      border-radius: 1.25rem;
+      box-shadow: 0 24px 48px -24px color-mix(in srgb, var(--org-dark) 45%, transparent);
+    }
+  }
+
+  // ── Content ───────────────────────────────────────────────────────────────
+  .program-content {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+
+  .program-content-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: color-mix(in srgb, var(--org-dark) 82%, transparent);
+
+    p {
+      margin: 0 0 1.25rem;
+    }
+
+    h2, h3, h4 {
+      margin: 2rem 0 1rem;
+    }
+  }
+
+  .program-content-intro {
+    margin-top: 1.5rem;
+  }
+
+  // ── Registration ──────────────────────────────────────────────────────────
+  .program-register {
+    scroll-margin-top: 2rem;
+  }
+
+  .program-register-form {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .program-field-hint {
+    margin: 0.5rem 0 0;
+    font-size: 0.85rem;
+    color: var(--org-gray);
+  }
+}
+
+// Program listing cards — the "Learn more & register" link added to the cards.
+.org-campaign-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1rem;
+  font-weight: 700;
+  color: var(--org-primary);
+  text-decoration: none;
+  transition: gap 0.2s ease, color 0.2s ease;
+
+  svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  &:hover,
+  &:focus-visible {
+    gap: 0.7rem;
+    color: var(--org-primary-hover);
+  }
+}
+
+.org-campaign-content h3 a {
+  color: inherit;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--org-primary);
+  }
+}
+
+// ── Programs grid: equal-height cards, Register button pinned to the bottom ───
+.modern-org-template .org-campaigns-section {
+  .org-grid-3 { align-items: stretch; }
+
+  // "This week · Week N" chip on weekly program cards
+  .org-week-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0 0 0.75rem 0.5rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 9999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--org-accent);
+    background: color-mix(in srgb, var(--org-accent) 14%, #ffffff);
+    border: 1px solid color-mix(in srgb, var(--org-accent) 35%, transparent);
+
+    svg { width: 0.85rem; height: 0.85rem; }
+  }
+
+  .org-campaign-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .org-campaign-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+
+    p { margin-bottom: 1.5rem; }
+  }
+
+  // Styled as a real button, aligned to the card's bottom edge.
+  .org-campaign-register {
+    margin-top: auto;
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    svg { width: 1rem; height: 1rem; }
+  }
+}
+
+// ── "Program badge" pill — global (session.scss only styles it inside
+//    .org-mentorship-forms, so donate / single-program badges were unstyled) ──
+.modern-org-template .org-program-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: color-mix(in srgb, var(--org-primary) 10%, transparent);
+  color: var(--org-primary);
+  border: 1px solid color-mix(in srgb, var(--org-primary) 20%, transparent);
+  border-radius: 2rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1.5rem;
+
+  svg { width: 1.05rem; height: 1.05rem; flex-shrink: 0; }
+}
+
+// ── Weekly program: highlighted current week + number in its year ─────────────
+.modern-org-template .program-week-highlight {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.85rem 1.35rem;
+  margin: 0 0 1.5rem;
+  border-radius: 0.85rem;
+  background: color-mix(in srgb, var(--org-accent) 16%, #ffffff);
+  border: 1px solid color-mix(in srgb, var(--org-accent) 45%, transparent);
+  box-shadow: 0 8px 20px -12px color-mix(in srgb, var(--org-accent) 60%, transparent);
+
+  &__num {
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--org-accent);
+  }
+
+  &__meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--org-dark);
+
+    svg { width: 1rem; height: 1rem; }
+  }
+}
+
+// ── Weekly session note (in the registration form) ───────────────────────────
+.modern-org-template .program-session-note {
+  margin: 0 0 1.5rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: 0.65rem;
+  background: color-mix(in srgb, var(--org-primary) 8%, #ffffff);
+  border: 1px solid color-mix(in srgb, var(--org-primary) 20%, transparent);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--org-dark);
+
+  &__row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    margin: 0;
+
+    & + & { margin-top: 0.45rem; }
+
+    svg {
+      width: 1.15rem;
+      height: 1.15rem;
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+      color: var(--org-primary);
+    }
+  }
+}
+
+// ── Registration closed states ────────────────────────────────────────────────
+.modern-org-template {
+  .program-registration-closed-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--org-gray);
+    font-weight: 600;
+
+    svg { width: 1.1rem; height: 1.1rem; }
+  }
+
+  .program-register-closed {
+    text-align: center;
+    max-width: 34rem;
+    margin: 0 auto;
+    padding: 2rem;
+
+    svg {
+      display: block;
+      width: 2.5rem;
+      height: 2.5rem;
+      margin: 0 auto 0.75rem;
+      color: var(--org-gray);
+    }
+    h2 { margin-bottom: 0.5rem; }
+  }
+}

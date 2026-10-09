@@ -115,16 +115,19 @@ function empower_register_program(): void
 			),
 			'description'        => __('Manage and publish programs.', 'empower'),
 			'public'             => true,
-			'publicly_queryable' => false, // No single page access
+			'publicly_queryable' => true, // Single program pages enabled
 			'show_ui'            => true,
 			'show_in_menu'       => true,
 			'show_in_nav_menus'  => false,
 			'show_in_rest'       => true,
+			'query_var'          => true,
+			// Slug is singular `program` — a Page already lives at /programs/.
+			'rewrite'            => ['slug' => 'program', 'with_front' => false],
 			'has_archive'        => false, // No archive page
 			'hierarchical'       => false,
 			'menu_position'      => 8,
 			'menu_icon'          => 'dashicons-grid-view',
-			'supports'           => ['title'], // Only title, per user request
+			'supports'           => ['title', 'editor', 'thumbnail'],
 		]
 	);
 }

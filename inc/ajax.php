@@ -135,6 +135,16 @@ function empower_contact_form_handler(): void {
 
 	$sent = wp_mail( $to, $subject, $body, $headers );
 
+	// ── 8b. Branded confirmation to the submitter ────────────────────────────
+	$c_heading = 'We\'ve received your message';
+	$c_body    = '<p style="margin:0 0 16px;">Hi ' . esc_html( $first_name ) . ',</p>'
+		. '<p style="margin:0 0 16px;">Thank you for reaching out to ' . esc_html( $site_name )
+		. '. We\'ve received your message and a member of our team will reply as soon as possible.</p>'
+		. '<p style="margin:0 0 8px;color:#6B7280;font-size:13px;">Here\'s a copy of what you sent:</p>'
+		. '<div style="margin:0 0 4px;padding:14px 16px;background:#f6f7f8;border-left:3px solid #0A7C71;border-radius:4px;white-space:pre-wrap;color:#374151;font-size:14px;">'
+		. nl2br( esc_html( $message ) ) . '</div>';
+	empower_send_html( $email, 'We\'ve received your message', empower_email_shell( $c_heading, $c_body ), [ 'id_tag' => 'contact' ] );
+
 	// Persist the lead regardless of mail outcome.
 	empower_record_lead( [
 		'type'      => 'Contact',
@@ -181,6 +191,15 @@ function empower_submit_form_handler(): void {
 	$email_body = '';
 	$subject = '';
 
+	$site_name = get_bloginfo( 'name' );
+
+	// Submitter-confirmation payload, filled per form type inside the switch.
+	$confirm_subject = '';
+	$confirm_heading = '';
+	$confirm_intro   = '';
+	$confirm_greet   = '';
+	$confirm_rows    = [];
+
 	// Common fields
 	$email = sanitize_email( wp_unslash( $_POST['email'] ?? '' ) );
 	if ( '' === $email || ! is_email( $email ) ) {
@@ -201,6 +220,16 @@ function empower_submit_form_handler(): void {
 			$email_body .= empower_email_row( 'Email', $email );
 			$email_body .= empower_email_row( 'Subject', $subject_field );
 			$email_body .= empower_email_row( 'Message', nl2br( $message ), true );
+
+			$confirm_subject = 'We\'ve received your message';
+			$confirm_heading = 'We\'ve received your message';
+			$confirm_greet   = $full_name;
+			$confirm_intro   = 'Thank you for contacting ' . esc_html( $site_name )
+				. '. We\'ve received your message and our team will get back to you soon.';
+			$confirm_rows    = [
+				'Subject' => $subject_field,
+				'Message' => $message,
+			];
 			break;
 
 		case 'mentor':
@@ -220,6 +249,16 @@ function empower_submit_form_handler(): void {
 			$email_body .= empower_email_row( 'Phone', $phone );
 			$email_body .= empower_email_row( 'Field', $field );
 			$email_body .= empower_email_row( 'Hours', $hours );
+
+			$confirm_subject = 'Your mentor application — received';
+			$confirm_heading = 'Your mentor application — received';
+			$confirm_greet   = $first_name;
+			$confirm_intro   = 'Thank you for offering to mentor with ' . esc_html( $site_name )
+				. '. We\'ve received your application and our team will review it and reach out with next steps.';
+			$confirm_rows    = [
+				'Field of mentorship' => $field,
+				'Availability'        => $hours,
+			];
 			break;
 
 		case 'mentee':
@@ -237,6 +276,15 @@ function empower_submit_form_handler(): void {
 			$email_body .= empower_email_row( 'Email', $email );
 			$email_body .= empower_email_row( 'Phone', $phone );
 			$email_body .= empower_email_row( 'Background', $background );
+
+			$confirm_subject = 'Your mentorship request — received';
+			$confirm_heading = 'Your mentorship request — received';
+			$confirm_greet   = $first_name;
+			$confirm_intro   = 'Thank you for your interest in being mentored through ' . esc_html( $site_name )
+				. '. We\'ve received your request and our team will be in touch about matching you with a mentor.';
+			$confirm_rows    = [
+				'Background' => $background,
+			];
 			break;
 
 		case 'volunteer':
@@ -256,6 +304,16 @@ function empower_submit_form_handler(): void {
 			$email_body .= empower_email_row( 'Phone', $phone );
 			$email_body .= empower_email_row( 'Interest', $interest );
 			$email_body .= empower_email_row( 'Message', nl2br( $message ), true );
+
+			$confirm_subject = 'Thanks for volunteering with ' . $site_name;
+			$confirm_heading = 'Thanks for volunteering with ' . $site_name;
+			$confirm_greet   = $first_name;
+			$confirm_intro   = 'Thank you for offering your time to ' . esc_html( $site_name )
+				. '. We\'ve received your details and our team will follow up about how you can help.';
+			$confirm_rows    = [
+				'Area of interest' => $interest,
+				'Message'          => $message,
+			];
 			break;
 
 		case 'donate':
@@ -281,6 +339,18 @@ function empower_submit_form_handler(): void {
 			$email_body .= empower_email_row( 'Pledge Amount', '$' . $final_amount );
 			if ( ! empty( $message ) ) {
 				$email_body .= empower_email_row( 'Message/Notes', nl2br( $message ), true );
+			}
+
+			$confirm_subject = 'Thank you for your pledge';
+			$confirm_heading = 'Thank you for your pledge';
+			$confirm_greet   = $first_name;
+			$confirm_intro   = 'Thank you for pledging to support ' . esc_html( $site_name )
+				. '. We\'ve received your pledge and our team will follow up with you to complete it.';
+			$confirm_rows    = [
+				'Pledge amount' => '$' . $final_amount,
+			];
+			if ( ! empty( $message ) ) {
+				$confirm_rows['Your note'] = $message;
 			}
 			break;
 
@@ -317,6 +387,20 @@ function empower_submit_form_handler(): void {
 	];
 
 	$sent = wp_mail( $to, $subject, $body, $headers );
+
+	// Branded confirmation to the submitter (context-specific copy set above).
+	if ( '' !== $confirm_subject ) {
+		$c_body = '';
+		if ( '' !== $confirm_greet ) {
+			$c_body .= '<p style="margin:0 0 16px;">Hi ' . esc_html( $confirm_greet ) . ',</p>';
+		}
+		$c_body .= '<p style="margin:0 0 16px;">' . $confirm_intro . '</p>';
+		$rows_html = empower_email_detail_rows( $confirm_rows );
+		if ( '' !== $rows_html ) {
+			$c_body .= '<p style="margin:16px 0 4px;color:#6B7280;font-size:13px;">Your details:</p>' . $rows_html;
+		}
+		empower_send_html( $email, $confirm_subject, empower_email_shell( $confirm_heading, $c_body ), [ 'id_tag' => 'form-' . $form_type ] );
+	}
 
 	// Persist the full submission (captures fields the email above omits).
 	$empower_type_labels = [
@@ -466,6 +550,18 @@ function empower_request_access_handler(): void {
 	];
 
 	$sent = wp_mail( $to, $subject, $body, $headers );
+
+	// ── 8b. Branded confirmation to the submitter ────────────────────────────
+	$doc_name  = $doc_title ?: 'the requested document';
+	$c_heading = 'Your document request — received';
+	$c_body    = '<p style="margin:0 0 16px;">Hi ' . esc_html( $first_name ) . ',</p>'
+		. '<p style="margin:0 0 16px;">Thank you for your request. We\'ve received your request to access <strong>'
+		. esc_html( $doc_name ) . '</strong> and our team will review it and get back to you shortly.</p>'
+		. empower_email_detail_rows( [
+			'Document'     => $doc_title,
+			'Your request' => $request_info,
+		] );
+	empower_send_html( $email, 'Your document request — received', empower_email_shell( $c_heading, $c_body ), [ 'id_tag' => 'docrequest' ] );
 
 	// Persist the lead regardless of mail outcome.
 	empower_record_lead( [

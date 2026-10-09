@@ -632,15 +632,23 @@
 
     .org-hero-slide {
       flex: 1;
-      /* Fills the flex equalized height */
-      min-height: calc(100vh - var(--header-height));
-      /* One slider per screen (full screen) */
+      /* Equal height across all slides — a fixed band, NOT full screen. */
+      min-height: clamp(440px, 58vh, 580px);
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
       display: flex;
       flex-direction: column;
       justify-content: center;
+      /* Content centred, with extra bottom space so the next section's cards
+         (.org-values-section margin-top:-4rem) overlap the empty lower band
+         instead of covering the slide content. */
+      padding: 3rem 2rem 7rem;
+
+      /* Roomier on desktop. */
+      @media (min-width: 992px) {
+        padding: 6rem 2rem 10rem;
+      }
     }
 
     .splide__arrow {

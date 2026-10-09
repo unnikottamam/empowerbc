@@ -74,6 +74,16 @@ import {
 	Rocket,
 	BadgeCheck,
 
+	// ── Programs / values / support (nonprofit) ────────────────────────────
+	Compass,
+	GraduationCap,
+	Soup,
+	HandHeart,
+	CreditCard,
+	Telescope,
+	Sparkles,
+	Sprout,
+
 	// ── Industry / Materials ───────────────────────────────────────────────
 	Beaker,
 	Droplet,
@@ -141,6 +151,15 @@ const iconMap = {
 	ChevronUp,
 	Rocket,
 	BadgeCheck,
+	// Programs / values / support
+	Compass,
+	GraduationCap,
+	Soup,
+	HandHeart,
+	CreditCard,
+	Telescope,
+	Sparkles,
+	Sprout,
 	// Industry / Materials
 	Beaker,
 	Droplet,

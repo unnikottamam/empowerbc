@@ -5,7 +5,7 @@
                     <!-- Intro Text -->
                     <div class="org-programs-intro-text">
                         <div class="org-badge-tag">
-                            <span>🎯</span>
+                            <?php echo empower_icon( 'target' ); ?>
                             Our Initiatives
                         </div>
                         <h2 class="org-programs-intro-title">Designing Solutions for Real World Impact</h2>

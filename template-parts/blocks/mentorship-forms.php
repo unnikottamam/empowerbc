@@ -3,7 +3,7 @@
     <div class="org-container">
         <div class="org-section-title">
             <div class="org-program-badge">
-                <span>🤝</span>
+                <?php echo empower_icon( 'handshake' ); ?>
                 SettleSmart Mentorship
             </div>
             <h2>Join the Program</h2>
@@ -44,7 +44,7 @@
                                     <li>Share your experience to help build a stronger community</li>
                                     <li>Be part of a structured initiative supported by the Consulate General of India and community partners</li>
                                 </ul>
-                                <p class="org-mentor-highlight-note"><span>✨</span> Help shape the lives of those newly arriving in BC</p>
+                                <p class="org-mentor-highlight-note"><?php echo empower_icon( 'sparkles' ); ?> Help shape the lives of those newly arriving in BC</p>
                             </div>
                         </div>
                     </div>

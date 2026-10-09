@@ -722,6 +722,15 @@ function empower_icon_choices(): array
 		// Files & Media
 		'file-text'       => 'Document',
 		'download'        => 'Download',
+		// Nonprofit / programs / values
+		'compass'         => 'Compass / Guidance',
+		'graduation-cap'  => 'Graduation Cap / Learning',
+		'soup'            => 'Soup / Meals',
+		'hand-heart'      => 'Helping Hand',
+		'credit-card'     => 'Donation / Card',
+		'telescope'       => 'Telescope / Vision',
+		'sparkles'        => 'Sparkles / Values',
+		'sprout'          => 'Sprout / Growth',
 		// Nature & Other
 		'leaf'            => 'Leaf / Eco',
 		'plus'            => 'Plus',

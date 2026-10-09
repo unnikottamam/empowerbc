@@ -7,7 +7,7 @@
             <span class="settlesmart-badge">Powered by Empower Community Services Society</span>
             <h1>SettleSmart Mentorship Program</h1>
             <div class="settlesmart-collab">
-                <span class="collab-icon">🤝</span>
+                <span class="collab-icon"><?php echo empower_icon( 'handshake' ); ?></span>
                 <span>In collaboration with the <strong>Consulate General of India, Vancouver</strong></span>
             </div>
         </div>
@@ -72,11 +72,11 @@
                 <h2>Why This Program Matters</h2>
                 <p>International students and newcomers often face major hurdles entering a new country:</p>
                 <ul class="settlesmart-list">
-                    <li><span>📍</span> Isolation and lack of community</li>
-                    <li><span>📍</span> Confusion about jobs, PR, and career paths</li>
-                    <li><span>📍</span> Difficulty understanding the Canadian system</li>
-                    <li><span>📍</span> Limited professional networks</li>
-                    <li><span>📍</span> Stress, burnout, or confidence challenges</li>
+                    <li><span class="settlesmart-marker"><?php echo empower_icon( 'map-pin' ); ?></span> Isolation and lack of community</li>
+                    <li><span class="settlesmart-marker"><?php echo empower_icon( 'map-pin' ); ?></span> Confusion about jobs, PR, and career paths</li>
+                    <li><span class="settlesmart-marker"><?php echo empower_icon( 'map-pin' ); ?></span> Difficulty understanding the Canadian system</li>
+                    <li><span class="settlesmart-marker"><?php echo empower_icon( 'map-pin' ); ?></span> Limited professional networks</li>
+                    <li><span class="settlesmart-marker"><?php echo empower_icon( 'map-pin' ); ?></span> Stress, burnout, or confidence challenges</li>
                 </ul>
                 <div class="insight-footer-note">
                     <strong>SettleSmart bridges this gap by offering real people with real experience to guide them. Because no one should have to navigate a new country alone.</strong>
@@ -88,11 +88,11 @@
                 <h2>Who Is This Program For?</h2>
                 <p>SettleSmart is tailored to support those undergoing transition in BC:</p>
                 <ul class="settlesmart-list alternative-list">
-                    <li><span>👤</span> International students entering college/university</li>
-                    <li><span>👤</span> Recent graduates starting their career</li>
-                    <li><span>👤</span> Newcomers adjusting to life in BC</li>
-                    <li><span>👤</span> Anyone seeking clarity on their professional direction</li>
-                    <li><span>👤</span> Individuals looking to build confidence and community</li>
+                    <li><span class="settlesmart-marker"><?php echo empower_icon( 'user' ); ?></span> International students entering college/university</li>
+                    <li><span class="settlesmart-marker"><?php echo empower_icon( 'user' ); ?></span> Recent graduates starting their career</li>
+                    <li><span class="settlesmart-marker"><?php echo empower_icon( 'user' ); ?></span> Newcomers adjusting to life in BC</li>
+                    <li><span class="settlesmart-marker"><?php echo empower_icon( 'user' ); ?></span> Anyone seeking clarity on their professional direction</li>
+                    <li><span class="settlesmart-marker"><?php echo empower_icon( 'user' ); ?></span> Individuals looking to build confidence and community</li>
                 </ul>
             </div>
         </div>
@@ -137,12 +137,12 @@
                 <p class="promise-tagline">We believe mentorship is not just advice — it’s connection, confidence, and a sense of belonging.</p>
 
                 <div class="promise-pillars">
-                    <div class="pillar-item">🤝 Respect</div>
-                    <div class="pillar-item">🌍 Cultural understanding</div>
-                    <div class="pillar-item">✨ Inclusion</div>
-                    <div class="pillar-item">🛠️ Practical guidance</div>
-                    <div class="pillar-item">❤️ Community care</div>
-                    <div class="pillar-item">🚀 Empowerment</div>
+                    <div class="pillar-item"><?php echo empower_icon( 'handshake' ); ?> Respect</div>
+                    <div class="pillar-item"><?php echo empower_icon( 'globe' ); ?> Cultural understanding</div>
+                    <div class="pillar-item"><?php echo empower_icon( 'sparkles' ); ?> Inclusion</div>
+                    <div class="pillar-item"><?php echo empower_icon( 'settings' ); ?> Practical guidance</div>
+                    <div class="pillar-item"><?php echo empower_icon( 'heart' ); ?> Community care</div>
+                    <div class="pillar-item"><?php echo empower_icon( 'rocket' ); ?> Empowerment</div>
                 </div>
             </div>
         </div>

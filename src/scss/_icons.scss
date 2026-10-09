@@ -1,0 +1,96 @@
+// ─── Lucide SVG icon sizing inside org-template wrappers ──────────────────────
+// The wrappers that used to hold an emoji keep their size/color; the Lucide
+// <svg> (injected by icons.js, stroke=currentColor) is sized to fit each one.
+
+.modern-org-template {
+
+	// Impact-area / support cards + detailed value cards
+	.org-icon svg {
+		width: 2.5rem;
+		height: 2.5rem;
+		display: block;
+		margin-inline: auto;
+	}
+
+	// Mission / Vision / Values cards (about section)
+	.org-about-card-icon-wrapper svg {
+		width: 1.75rem;
+		height: 1.75rem;
+	}
+
+	.org-about-card-bg-icon svg {
+		width: 9rem;
+		height: 9rem;
+	}
+
+	// Detailed "What Drives Our Mission" value cards (icon in a <span>)
+	.org-values-grid .org-value-card > span svg {
+		width: 2.25rem;
+		height: 2.25rem;
+		display: block;
+	}
+
+	// Contact location circles
+	.org-location-icon svg {
+		width: 2.5rem;
+		height: 2.5rem;
+	}
+
+	// Programs "approach" pillar cards
+	.org-approach-icon svg {
+		width: 2.5rem;
+		height: 2.5rem;
+		margin-inline: auto;
+	}
+
+	// Inline pill badges (icon sits before the label text)
+	.org-badge-tag svg,
+	.org-program-badge svg {
+		width: 1.05rem;
+		height: 1.05rem;
+		flex-shrink: 0;
+	}
+
+	.etransfer-badge svg {
+		width: 1.25rem;
+		height: 1.25rem;
+		flex-shrink: 0;
+	}
+
+	// Volunteer "benefit" circular icons (5rem box)
+	.org-benefit-icon svg {
+		width: 2.25rem;
+		height: 2.25rem;
+	}
+
+	// Inline badge / note icons (sit before label text)
+	.org-editorial-badge svg,
+	.org-mentor-highlight-note svg {
+		width: 1.05rem;
+		height: 1.05rem;
+		flex-shrink: 0;
+		vertical-align: -0.15em;
+	}
+
+	// Mentorship collaboration line
+	.collab-icon svg {
+		width: 1.25rem;
+		height: 1.25rem;
+		vertical-align: -0.2em;
+	}
+
+	// "Our Promise" pillar pills
+	.pillar-item svg {
+		width: 1.1rem;
+		height: 1.1rem;
+		vertical-align: -0.15em;
+	}
+
+	// SettleSmart list markers (📍 / 👤 replacements)
+	.settlesmart-list .settlesmart-marker svg {
+		width: 1rem;
+		height: 1rem;
+		vertical-align: -0.15em;
+		color: var(--org-primary);
+	}
+}

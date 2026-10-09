@@ -9,7 +9,7 @@
             <div class="org-container">
                 <div class="org-section-title">
                     <div class="org-badge-tag">
-                        <span>📍</span>
+                        <?php echo empower_icon( 'map-pin' ); ?>
                         Connect With Us
                     </div>
                     <h2>Let’s Build a Stronger Community — Together</h2>
@@ -19,7 +19,7 @@
                 <div class="org-grid-3">
                     <!-- Location Card 1 -->
                     <div class="org-location-card">
-                        <div class="org-location-icon">🏢</div>
+                        <div class="org-location-icon"><?php echo empower_icon( 'map-pin' ); ?></div>
                         <h3>Location</h3>
                         <p>Surrey, British Columbia<br>Canada</p>
                         <a href="https://maps.google.com" target="_blank" class="org-location-link">Get Directions →</a>
@@ -27,7 +27,7 @@
 
                     <!-- Location Card 2 -->
                     <div class="org-location-card">
-                        <div class="org-location-icon">✉️</div>
+                        <div class="org-location-icon"><?php echo empower_icon( 'mail' ); ?></div>
                         <h3>General Inquiries</h3>
                         <p>Our team is available Monday through Friday, 9am to 5pm PST.</p>
                         <a href="mailto:<?php echo esc_attr($contact_email); ?>" class="org-location-link"><?php echo esc_html($contact_email); ?></a>
@@ -35,7 +35,7 @@
 
                     <!-- Location Card 3 -->
                     <div class="org-location-card">
-                        <div class="org-location-icon">🤝</div>
+                        <div class="org-location-icon"><?php echo empower_icon( 'handshake' ); ?></div>
                         <h3>Partnerships</h3>
                         <p>Interested in collaborating or becoming a corporate sponsor?</p>
                         <a href="mailto:<?php echo esc_attr($contact_email); ?>" class="org-location-link"><?php echo esc_html($contact_email); ?></a>

@@ -13,7 +13,7 @@
                         $href = ( $url !== '' && $url[0] === '/' ) ? home_url( $url ) : ( $url ?: '#' );
                     ?>
                     <div class="org-support-card">
-                        <?php if ( ! empty( $card['card_icon'] ) ) : ?><div class="org-icon"><?php echo esc_html( $card['card_icon'] ); ?></div><?php endif; ?>
+                        <?php if ( ! empty( $card['card_icon'] ) ) : ?><div class="org-icon"><?php echo empower_icon( $card['card_icon'] ); ?></div><?php endif; ?>
                         <h3><?php echo esc_html( $card['card_title'] ); ?></h3>
                         <?php if ( ! empty( $card['card_text'] ) ) : ?><p><?php echo esc_html( $card['card_text'] ); ?></p><?php endif; ?>
                         <?php if ( ! empty( $card['card_btn_label'] ) ) : ?><a href="<?php echo esc_url( $href ); ?>" class="org-btn org-btn-outline"><?php echo esc_html( $card['card_btn_label'] ); ?></a><?php endif; ?>

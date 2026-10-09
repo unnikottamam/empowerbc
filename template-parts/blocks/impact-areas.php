@@ -16,7 +16,7 @@ if ( $impact_areas ) : ?>
                 <div class="org-grid-5">
                     <?php foreach ( $impact_areas as $area ) : ?>
                     <div class="org-value-card">
-                        <?php if ( ! empty( $area['area_icon'] ) ) : ?><div class="org-icon"><?php echo esc_html( $area['area_icon'] ); ?></div><?php endif; ?>
+                        <?php if ( ! empty( $area['area_icon'] ) ) : ?><div class="org-icon"><?php echo empower_icon( $area['area_icon'] ); ?></div><?php endif; ?>
                         <h3><?php echo esc_html( $area['area_title'] ); ?></h3>
                         <?php if ( ! empty( $area['area_text'] ) ) : ?><p><?php echo esc_html( $area['area_text'] ); ?></p><?php endif; ?>
                     </div>

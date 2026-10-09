@@ -120,6 +120,14 @@ function empower_register_acf_option_fields(): void
 				'rows'  => 3,
 			],
 			[
+				'key'          => 'field_empower_grocery_donation_address',
+				'label'        => __('Grocery Donation Address', 'empower'),
+				'name'         => 'grocery_donation_address',
+				'type'         => 'textarea',
+				'rows'         => 2,
+				'instructions' => __('Location shown to weekly-program registrants as the session location.', 'empower'),
+			],
+			[
 				'key'          => 'field_empower_contact_map',
 				'label'        => __('Google Map Embed', 'empower'),
 				'name'         => 'contact_map',
@@ -234,7 +242,7 @@ function empower_register_acf_option_fields(): void
 			'layout'       => 'table',
 			'button_label' => __('Add Area', 'empower'),
 			'sub_fields'   => [
-				[ 'key' => 'field_empower_area_icon', 'label' => __('Icon (emoji)', 'empower'), 'name' => 'area_icon', 'type' => 'text', 'column_width' => 10 ],
+				[ 'key' => 'field_empower_area_icon', 'label' => __('Icon', 'empower'), 'name' => 'area_icon', 'type' => 'select', 'choices' => empower_icon_choices(), 'ui' => 1, 'allow_null' => 0, 'column_width' => 25 ],
 				[ 'key' => 'field_empower_area_title', 'label' => __('Title', 'empower'), 'name' => 'area_title', 'type' => 'text', 'column_width' => 35 ],
 				[ 'key' => 'field_empower_area_text', 'label' => __('Description', 'empower'), 'name' => 'area_text', 'type' => 'textarea', 'rows' => 2, 'column_width' => 55 ],
 			],
@@ -258,7 +266,7 @@ function empower_register_acf_option_fields(): void
 			'layout'       => 'table',
 			'button_label' => __('Add Value', 'empower'),
 			'sub_fields'   => [
-				[ 'key' => 'field_empower_value_icon', 'label' => __('Icon (emoji)', 'empower'), 'name' => 'value_icon', 'type' => 'text', 'column_width' => 10 ],
+				[ 'key' => 'field_empower_value_icon', 'label' => __('Icon', 'empower'), 'name' => 'value_icon', 'type' => 'select', 'choices' => empower_icon_choices(), 'ui' => 1, 'allow_null' => 0, 'column_width' => 25 ],
 				[ 'key' => 'field_empower_value_title', 'label' => __('Title', 'empower'), 'name' => 'value_title', 'type' => 'text', 'column_width' => 30 ],
 				[ 'key' => 'field_empower_value_text', 'label' => __('Description', 'empower'), 'name' => 'value_text', 'type' => 'textarea', 'rows' => 2, 'column_width' => 60 ],
 			],
@@ -306,7 +314,7 @@ function empower_register_acf_option_fields(): void
 			'layout'       => 'table',
 			'button_label' => __('Add Card', 'empower'),
 			'sub_fields'   => [
-				[ 'key' => 'field_empower_support_icon', 'label' => __('Icon (emoji)', 'empower'), 'name' => 'card_icon', 'type' => 'text', 'column_width' => 8 ],
+				[ 'key' => 'field_empower_support_icon', 'label' => __('Icon', 'empower'), 'name' => 'card_icon', 'type' => 'select', 'choices' => empower_icon_choices(), 'ui' => 1, 'allow_null' => 0, 'column_width' => 20 ],
 				[ 'key' => 'field_empower_support_title', 'label' => __('Title', 'empower'), 'name' => 'card_title', 'type' => 'text', 'column_width' => 22 ],
 				[ 'key' => 'field_empower_support_text', 'label' => __('Description', 'empower'), 'name' => 'card_text', 'type' => 'textarea', 'rows' => 2, 'column_width' => 40 ],
 				[ 'key' => 'field_empower_support_btn_label', 'label' => __('Button Label', 'empower'), 'name' => 'card_btn_label', 'type' => 'text', 'column_width' => 15 ],
@@ -315,6 +323,31 @@ function empower_register_acf_option_fields(): void
 		]],
 		'location'   => [[['param' => 'options_page', 'operator' => '==', 'value' => 'empower-site-settings']]],
 		'menu_order' => 26,
+		'style'      => 'default',
+	]);
+
+
+	// ── Approach Pillars (Programs page) ──────────────────────────────────────────
+
+	acf_add_local_field_group([
+		'key'    => 'group_empower_approach_pillars',
+		'title'  => __('Approach Pillars', 'empower'),
+		'fields' => [[
+			'key'          => 'field_empower_approach_pillars',
+			'label'        => __('Pillars', 'empower'),
+			'name'         => 'approach_pillars',
+			'type'         => 'repeater',
+			'layout'       => 'table',
+			'button_label' => __('Add Pillar', 'empower'),
+			'instructions' => __('Steps are numbered automatically (01, 02, …) in order.', 'empower'),
+			'sub_fields'   => [
+				[ 'key' => 'field_empower_pillar_icon', 'label' => __('Icon', 'empower'), 'name' => 'pillar_icon', 'type' => 'select', 'choices' => empower_icon_choices(), 'ui' => 1, 'allow_null' => 0, 'column_width' => 25 ],
+				[ 'key' => 'field_empower_pillar_title', 'label' => __('Title', 'empower'), 'name' => 'pillar_title', 'type' => 'text', 'column_width' => 25 ],
+				[ 'key' => 'field_empower_pillar_text', 'label' => __('Description', 'empower'), 'name' => 'pillar_text', 'type' => 'textarea', 'rows' => 2, 'column_width' => 50 ],
+			],
+		]],
+		'location'   => [[['param' => 'options_page', 'operator' => '==', 'value' => 'empower-site-settings']]],
+		'menu_order' => 27,
 		'style'      => 'default',
 	]);
 

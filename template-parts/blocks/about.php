@@ -18,9 +18,9 @@
 
                     <!-- Mission Card -->
                     <div class="org-about-card">
-                        <div class="org-about-card-bg-icon">🎯</div>
+                        <div class="org-about-card-bg-icon"><?php echo empower_icon( 'target' ); ?></div>
                         <div class="org-about-card-icon-wrapper wrapper-primary">
-                            🎯
+                            <?php echo empower_icon( 'target' ); ?>
                         </div>
                         <h4>Our Mission</h4>
                         <p>To empower individuals — especially newcomers, students, and families — to integrate, learn, and thrive through mentorship, skill development, and community connection.</p>
@@ -28,9 +28,9 @@
 
                     <!-- Vision Card -->
                     <div class="org-about-card">
-                        <div class="org-about-card-bg-icon">🔭</div>
+                        <div class="org-about-card-bg-icon"><?php echo empower_icon( 'telescope' ); ?></div>
                         <div class="org-about-card-icon-wrapper wrapper-secondary">
-                            🔭
+                            <?php echo empower_icon( 'telescope' ); ?>
                         </div>
                         <h4>Our Vision</h4>
                         <p>A strong, inclusive community where everyone feels valued, supported, and empowered to reach their full potential.</p>
@@ -38,15 +38,15 @@
 
                     <!-- Core Values Card -->
                     <div class="org-about-card">
-                        <div class="org-about-card-bg-icon">✨</div>
+                        <div class="org-about-card-bg-icon"><?php echo empower_icon( 'sparkles' ); ?></div>
                         <div class="org-about-card-icon-wrapper wrapper-accent">
-                            ✨
+                            <?php echo empower_icon( 'sparkles' ); ?>
                         </div>
                         <h4 class="margin-lg">Our Core Values</h4>
                         <?php $core_values = function_exists('get_field') ? get_field('core_values', 'option') : []; ?>
                         <ul>
                             <?php foreach ( (array) $core_values as $val ) : ?>
-                            <li><span><?php echo esc_html( $val['value_icon'] ); ?></span> <?php echo esc_html( $val['value_title'] ); ?></li>
+                            <li><span><?php echo empower_icon( $val['value_icon'] ); ?></span> <?php echo esc_html( $val['value_title'] ); ?></li>
                             <?php endforeach; ?>
                         </ul>
                     </div>
@@ -71,7 +71,7 @@
                         $slug = sanitize_title( $val['value_title'] );
                     ?>
                     <div class="org-value-card val-<?php echo esc_attr( $slug ); ?>">
-                        <span><?php echo esc_html( $val['value_icon'] ); ?></span>
+                        <span><?php echo empower_icon( $val['value_icon'] ); ?></span>
                         <h3><?php echo esc_html( $val['value_title'] ); ?></h3>
                         <?php if ( ! empty( $val['value_text'] ) ) : ?><p><?php echo esc_html( $val['value_text'] ); ?></p><?php endif; ?>
                     </div>

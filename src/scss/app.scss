@@ -6,6 +6,8 @@
 @use 'components';
 @use 'utilities';
 @use 'session';
+@use './program-single';
+@use './icons';
 
 // ─── Splide core ──────────────────────────────────────────────────────────────
 @use '@splidejs/splide/css/core';

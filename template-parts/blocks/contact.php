@@ -20,7 +20,7 @@
                         <div class="org-contact-details">
                             <?php if ($contact_phone) : ?>
                                 <div class="org-contact-item">
-                                    <span class="org-icon">📞</span>
+                                    <span class="org-icon"><?php echo empower_icon( 'phone' ); ?></span>
                                     <div>
                                         <strong>Phone</strong>
                                         <span><a href="tel:<?php echo esc_attr(preg_replace('/[^\d+]/', '', $contact_phone)); ?>"><?php echo esc_html($contact_phone); ?></a></span>
@@ -30,7 +30,7 @@
 
                             <?php if ($contact_email) : ?>
                                 <div class="org-contact-item">
-                                    <span class="org-icon">✉️</span>
+                                    <span class="org-icon"><?php echo empower_icon( 'mail' ); ?></span>
                                     <div>
                                         <strong>Email</strong>
                                         <span><a href="mailto:<?php echo esc_attr($contact_email); ?>"><?php echo esc_html($contact_email); ?></a></span>
@@ -40,7 +40,7 @@
 
                             <?php if ($contact_address) : ?>
                                 <div class="org-contact-item">
-                                    <span class="org-icon">📍</span>
+                                    <span class="org-icon"><?php echo empower_icon( 'map-pin' ); ?></span>
                                     <div>
                                         <strong>Location</strong>
                                         <span><?php echo nl2br(esc_html($contact_address)); ?></span>

@@ -146,6 +146,20 @@ function empower_widgets_init()
 add_action('widgets_init', 'empower_widgets_init');
 
 /**
+ * Cache-busting version string for a built theme asset.
+ *
+ * Uses the file's modification time so browsers fetch a fresh copy after every
+ * `npm run build`, falling back to the theme version if the file is missing.
+ *
+ * @param string $relative_path Path relative to the theme root, e.g. 'public/js/app.js'.
+ */
+function empower_asset_version( string $relative_path ): string
+{
+	$file = get_template_directory() . '/' . ltrim( $relative_path, '/' );
+	return file_exists( $file ) ? (string) filemtime( $file ) : _S_VERSION;
+}
+
+/**
  * Enqueue scripts and styles.
  */
 function empower_scripts()
@@ -159,10 +173,10 @@ function empower_scripts()
 	);
 
 	// Compiled CSS (Tailwind + custom SCSS) — built by webpack into public/css/app.css.
-	wp_enqueue_style('empower-app', get_template_directory_uri() . '/public/css/app.css', array('empower-fonts'), _S_VERSION);
+	wp_enqueue_style('empower-app', get_template_directory_uri() . '/public/css/app.css', array('empower-fonts'), empower_asset_version('public/css/app.css'));
 
 	// Compiled & minified JS — built by webpack into public/js/app.js.
-	wp_enqueue_script('empower-app', get_template_directory_uri() . '/public/js/app.js', [], _S_VERSION, true);
+	wp_enqueue_script('empower-app', get_template_directory_uri() . '/public/js/app.js', [], empower_asset_version('public/js/app.js'), true);
 	wp_localize_script('empower-app', 'empowerData', [
 		'ajaxUrl'             => admin_url('admin-ajax.php'),
 		'recaptchaSiteKey'    => get_field('recaptcha_site_key', 'option') ?: '',
@@ -202,7 +216,7 @@ function empower_block_editor_pages_only(bool $use_block_editor, string $post_ty
  */
 function empower_block_editor_scripts()
 {
-	wp_enqueue_script('empower-app', get_template_directory_uri() . '/public/js/app.js', [], _S_VERSION, true);
+	wp_enqueue_script('empower-app', get_template_directory_uri() . '/public/js/app.js', [], empower_asset_version('public/js/app.js'), true);
 }
 add_action('enqueue_block_editor_assets', 'empower_block_editor_scripts');
 
@@ -349,9 +363,20 @@ require get_template_directory() . '/inc/walker-nav-menu.php';
 require get_template_directory() . '/inc/leads.php';
 
 /**
+ * Branded HTML email shell + sender (shared by all submitter confirmations).
+ * Required BEFORE ajax.php and program-registration.php so its helpers exist.
+ */
+require get_template_directory() . '/inc/emails.php';
+
+/**
  * AJAX handlers (post grid load more, etc.)
  */
 require get_template_directory() . '/inc/ajax.php';
+
+/**
+ * Program registration — single-page form handler + grouped admin view.
+ */
+require get_template_directory() . '/inc/program-registration.php';
 
 /**
  * Anti-spam — hard-disables comments & trackbacks sitewide.

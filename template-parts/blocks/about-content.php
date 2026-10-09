@@ -5,7 +5,7 @@
                     <!-- Editorial Text -->
                     <div class="org-editorial-text">
                         <div class="org-editorial-badge">
-                            <span>✨</span>
+                            <?php echo empower_icon( 'sparkles' ); ?>
                             Who We Are
                         </div>
                         <h2>A Movement Fueled by Compassion and Action</h2>

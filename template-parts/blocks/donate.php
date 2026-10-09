@@ -4,7 +4,7 @@
 
         <div class="org-section-title">
             <div class="org-program-badge">
-                <span>❤️</span>
+                <?php echo empower_icon( 'heart' ); ?>
                 Support Our Mission
             </div>
             <h2>Empower the Community</h2>
@@ -38,7 +38,7 @@
                     <p>You can also support us by sending an Interac e-Transfer to:</p>
                     <?php $donate_email = ( function_exists('get_field') ? get_field('contact_email', 'option') : '' ) ?: 'growwithempcom@gmail.com'; ?>
                     <div class="etransfer-badge">
-                        <span>✉️</span><strong><?php echo esc_html( $donate_email ); ?></strong>
+                        <?php echo empower_icon( 'mail' ); ?><strong><?php echo esc_html( $donate_email ); ?></strong>
                     </div>
                     <p class="etransfer-note">Please include your name and contact info in the transfer notes if you would like a receipt.</p>
                 </div>
